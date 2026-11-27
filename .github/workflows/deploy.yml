@@ -1,0 +1,30 @@
+name: Import Astrofy source
+
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/deploy.yml']
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Import the portfolio source tree
+        run: |
+          set -euo pipefail
+          archive=hyunjune-seo-astrofy.zip
+          staging="$(mktemp -d)"
+          unzip -q "$archive" -d "$staging"
+          project="$staging/hxxnjxnxseo.github.io"
+          cp -R "$project/src" "$project/public" .
+          cp "$project"/{.gitignore,.npmrc,LICENSE,astro.config.mjs,package.json,pnpm-lock.yaml,tailwind.config.cjs,tsconfig.json} .
+          git rm -- "$archive"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add --all
+          git commit -m 'Import Astrofy portfolio source'
+          git push origin HEAD:main
