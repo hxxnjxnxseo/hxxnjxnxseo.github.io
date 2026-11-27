@@ -1,0 +1,66 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TimeLine from '../components/cv/TimeLine.astro';
+---
+
+<BaseLayout title="CV · Hyunjune Seo" description="Education, research experience, honors, and teaching of Hyunjune Seo." sideBarActiveItemID="cv">
+  <header class="page-heading">
+    <h1>Curriculum vitae</h1>
+    <p>Hyunjune Seo · Mechanical Engineering, Yonsei University</p>
+  </header>
+
+  <section class="content-section" aria-labelledby="research">
+    <h2 id="research">Research experience</h2>
+    <ol class="timeline">
+      <TimeLine title="Robotics and Physical AI Lab" subtitle="Undergraduate Research Intern · Yonsei University College of Computing" period="Sep 2026–Present">
+        <p class="entry-detail">Advisor: Prof. Yonghyeon Lee</p>
+      </TimeLine>
+      <TimeLine title="Biomechanics and Robotic Rehabilitation Lab" subtitle="Undergraduate Research Intern · Yonsei University College of Medicine" period="Mar–Aug 2026">
+        <p class="entry-detail">Advisor: Prof. Dongwook Rha</p>
+      </TimeLine>
+    </ol>
+  </section>
+
+  <section class="content-section" aria-labelledby="education">
+    <h2 id="education">Education</h2>
+    <ol class="timeline">
+      <TimeLine title="Yonsei University" subtitle="B.S. in Mechanical Engineering · Expected Feb 2028" period="Mar 2022–Present" />
+      <TimeLine title="Gyeonggi Science High School for the Gifted" subtitle="Mathematics, Physics, and Informatics" period="Mar 2019–Feb 2022" />
+    </ol>
+  </section>
+
+  <section class="content-section" aria-labelledby="honors">
+    <h2 id="honors">Awards and honors</h2>
+    <ol class="timeline">
+      <TimeLine title="Excellence Award, Spring 2025" subtitle="Yonsei University College of Engineering · Top 10%" period="Sep 2025" />
+      <TimeLine title="21st Korea Robot Aircraft Competition" subtitle="2nd place" period="Oct 2023" />
+      <TimeLine title="2023 Autonomous Driving Robot Racing Contest, 1st Round" subtitle="2nd place" period="Apr 2023" />
+    </ol>
+  </section>
+
+  <section class="content-section" aria-labelledby="teaching">
+    <h2 id="teaching">Teaching and mentoring</h2>
+    <ol class="timeline">
+      <TimeLine title="Academic and Career Mentoring" subtitle="Gyeonggi Science High School for the Gifted" period="Oct 2026">
+        <p class="entry-detail">Shared firsthand undergraduate experiences and discussed career paths with students interested in mechanical engineering.</p>
+      </TimeLine>
+      <TimeLine title="Mathematics Instructor" subtitle="Private Note" period="Dec 2025–Present">
+        <p class="entry-detail">Teach advanced mathematics to middle and high school students, develop instructional materials, and provide individualized feedback.</p>
+      </TimeLine>
+    </ol>
+  </section>
+
+  <section class="content-section" aria-labelledby="additional">
+    <h2 id="additional">Additional experience</h2>
+    <ol class="timeline">
+      <TimeLine title="Republic of Korea Army" subtitle="Completed mandatory military service at the rank of Sergeant" period="Jul 2023–Jan 2025" />
+    </ol>
+  </section>
+
+  <section class="content-section" aria-labelledby="skills">
+    <h2 id="skills">Technical skills</h2>
+    <ul class="interest-list">
+      <li>ROS</li><li>Python</li><li>C</li><li>C++</li><li>CAD</li>
+    </ul>
+  </section>
+</BaseLayout>

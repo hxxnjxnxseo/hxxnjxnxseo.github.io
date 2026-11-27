@@ -1,0 +1,21 @@
+---
+import SideBarMenu from './SideBarMenu.astro';
+import { PROFILES, SITE_TITLE } from '../config';
+
+const { sideBarActiveItemID } = Astro.props;
+---
+
+<aside class="site-sidebar">
+  <div class="sidebar-inner">
+    <a class="sidebar-brand" href="/">
+      <span class="monogram" aria-hidden="true">HS</span>
+      <span>{SITE_TITLE}<span class="brand-affiliation">Yonsei University</span></span>
+    </a>
+    <SideBarMenu sideBarActiveItemID={sideBarActiveItemID} />
+    <ul class="social-links" aria-label="Social profiles">
+      {PROFILES.map(({ label, href }) => (
+        <li><a href={href} rel="me">{label} <span aria-hidden="true">↗</span></a></li>
+      ))}
+    </ul>
+  </div>
+</aside>

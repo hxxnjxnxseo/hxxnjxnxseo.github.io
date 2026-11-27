@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Projects · Hyunjune Seo" description="Robotics projects and competition work by Hyunjune Seo." sideBarActiveItemID="projects">
+  <header class="page-heading">
+    <h1>Projects</h1>
+    <p>Selected work in robot learning, flight control, and robotics competitions.</p>
+  </header>
+
+  <section class="content-section" aria-labelledby="research-projects">
+    <h2 id="research-projects">Research and engineering</h2>
+    <div class="project-grid">
+      <article class="project-card" id="var">
+        <p class="period">Jul–Sep 2026</p>
+        <h3>VAR: Vision, AI, and Robotics</h3>
+        <p>Implemented and evaluated offline reinforcement learning methods for offline-to-online fine-tuning of diffusion policies.</p>
+      </article>
+      <article class="project-card" id="uav-flight-control">
+        <p class="period">Apr–Oct 2025</p>
+        <h3>UAV Flight Control</h3>
+        <p>Implemented UAV flight control under custom wind disturbances in the <code>rotors_simulator</code> environment.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="content-section" aria-labelledby="competition-projects">
+    <h2 id="competition-projects">Competition work</h2>
+    <div class="project-grid">
+      <article class="project-card">
+        <p class="period">Oct 2023</p>
+        <h3>UAV payload deployment</h3>
+        <p>Designed a mechanism to release a payload from a UAV.</p>
+        <p class="distinction">2nd place · 21st Korea Robot Aircraft Competition</p>
+      </article>
+      <article class="project-card">
+        <p class="period">Apr 2023</p>
+        <h3>Autonomous robot racing</h3>
+        <p>Proposed an overtaking strategy for an autonomous racing robot.</p>
+        <p class="distinction">2nd place · 2023 Autonomous Driving Robot Racing Contest, 1st Round</p>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

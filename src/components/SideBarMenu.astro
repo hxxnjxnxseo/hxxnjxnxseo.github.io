@@ -1,0 +1,16 @@
+---
+const { sideBarActiveItemID } = Astro.props;
+const pages = [
+  { id: 'home', href: '/', label: 'Home' },
+  { id: 'projects', href: '/projects/', label: 'Projects' },
+  { id: 'cv', href: '/cv/', label: 'CV' },
+];
+---
+
+<nav aria-label="Main navigation">
+  <ul class="sidebar-menu">
+    {pages.map(({ id, href, label }) => (
+      <li><a href={href} aria-current={id === sideBarActiveItemID ? 'page' : undefined}>{label}</a></li>
+    ))}
+  </ul>
+</nav>

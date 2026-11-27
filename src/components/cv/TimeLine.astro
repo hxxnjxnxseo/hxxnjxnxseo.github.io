@@ -1,0 +1,18 @@
+---
+interface Props {
+  title: string;
+  subtitle: string;
+  period: string;
+}
+
+const { title, subtitle, period } = Astro.props;
+---
+
+<li class="timeline-entry">
+  <div class="entry-heading">
+    <h3>{title}</h3>
+    <span class="period">{period}</span>
+  </div>
+  <p class="entry-subtitle">{subtitle}</p>
+  <slot />
+</li>
