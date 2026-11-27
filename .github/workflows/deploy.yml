@@ -1,30 +1,37 @@
-name: Import Astrofy source
+name: Deploy to GitHub Pages
 
 on:
   push:
     branches: [main]
-    paths: ['.github/workflows/deploy.yml']
+  workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
 
 jobs:
-  import:
+  build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - name: Import the portfolio source tree
-        run: |
-          set -euo pipefail
-          archive=hyunjune-seo-astrofy.zip
-          staging="$(mktemp -d)"
-          unzip -q "$archive" -d "$staging"
-          project="$staging/hxxnjxnxseo.github.io"
-          cp -R "$project/src" "$project/public" .
-          cp "$project"/{.gitignore,.npmrc,LICENSE,astro.config.mjs,package.json,pnpm-lock.yaml,tailwind.config.cjs,tsconfig.json} .
-          git rm -- "$archive"
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add --all
-          git commit -m 'Import Astrofy portfolio source'
-          git push origin HEAD:main
+      - uses: actions/checkout@v7
+      - uses: withastro/action@v6
+        with:
+          node-version: 22
+          package-manager: pnpm@8.15.9
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v5
