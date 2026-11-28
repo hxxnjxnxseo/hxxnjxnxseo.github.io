@@ -1,4 +1,4 @@
-name: Deploy to GitHub Pages
+name: Deploy Academic Homepage
 
 on:
   push:
@@ -17,11 +17,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: withastro/action@v6
+      - name: Prepare site and redirects
+        run: |
+          mkdir -p dist/cv dist/projects
+          cp index.html dist/index.html
+          printf '%s\n' '<!doctype html><meta http-equiv="refresh" content="0; url=/#education"><a href="/#education">Education</a>' > dist/cv/index.html
+          printf '%s\n' '<!doctype html><meta http-equiv="refresh" content="0; url=/#projects"><a href="/#projects">Projects</a>' > dist/projects/index.html
+      - uses: actions/upload-pages-artifact@v5
         with:
-          node-version: 22
-          package-manager: pnpm@8.15.9
-
+          path: dist
   deploy:
     needs: build
     runs-on: ubuntu-latest
