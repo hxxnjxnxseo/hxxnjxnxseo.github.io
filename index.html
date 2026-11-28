@@ -88,7 +88,7 @@ body {
   margin: 0;
   background: var(--color-bg);
   color: var(--color-text);
-  font-family: system-ui, sans-serif;
+  font-family: var(--font-body);
   font-size: 17px;
   line-height: 1.8;
   -webkit-font-smoothing: antialiased;
@@ -96,7 +96,7 @@ body {
 
 h1,
 h2 {
-  font-family: system-ui, sans-serif;
+  font-family: var(--font-heading);
   font-weight: 600;
 }
 
@@ -144,7 +144,7 @@ a:hover {
   letter-spacing: -0.015em;
 }
 .site-header .cn {
-  font-family: system-ui, sans-serif;
+  font-family: var(--font-cjk);
   /* Not 1em: a Han character fills its em box, while Latin capitals occupy
      about 70% of theirs, so at equal font-size the CJK name looks 22% larger.
      0.82em is where the two are optically the same height; 0.86em gives the
@@ -400,7 +400,7 @@ section hr {
 .pub-panel pre {
   margin: 0;
   padding-right: 72px; /* room for the Copy button in the corner */
-  font-family: system-ui, sans-serif;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 12.5px;
   line-height: 1.55;
   white-space: pre-wrap;
@@ -572,14 +572,14 @@ main h3 { font-size: 1.08rem; margin: .8rem 0; }
   .site-nav { gap: .25rem .85rem; }
 }
 main h2 { font-size: clamp(1.55rem, 2.4vw, 1.95rem); line-height: 1.2; }
-main h3 { font-size: 1rem; font-weight: 650; letter-spacing: .015em; margin: 1.15rem 0 .7rem; }
+main h3 { font-family: system-ui, sans-serif; font-size: 1rem; font-weight: 650; letter-spacing: .015em; margin: 1.15rem 0 .7rem; }
 main .entry-org { font-size: 1.05rem; line-height: 1.35; }
 main .entry-role, main .entry-date, main .entry-note { font-family: system-ui, sans-serif; font-size: .84rem; }
 main .entry-date { font-variant-numeric: tabular-nums; }
 main .entry-note { display: block; margin-top: .14rem; }
 main .entry-desc { margin-top: .25rem; line-height: 1.5; }
 main .prose { line-height: 1.7; }
-main code { font-family: inherit; font-size: .86em; }
+main code { font-size: .86em; }
 .contact-icons { display: flex; align-items: center; gap: .375rem; }
 .side-links .contact-icons a { display: inline-grid; place-items: center; width: 32px; height: 32px; color: inherit; text-decoration: none; }
 .side-links .contact-icons a:hover { color: var(--color-accent); }
