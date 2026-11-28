@@ -1,37 +1,41 @@
 ---
-import BaseHead from '../components/BaseHead.astro';
-import Footer from '../components/Footer.astro';
-import SideBar from '../components/SideBar.astro';
-import { SITE_TITLE, SITE_DESCRIPTION } from '../config';
+import BaseHead from "../components/BaseHead.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import SideBar from "../components/SideBar.astro";
+import { ViewTransitions } from "astro:transitions";
 
-interface Props {
-  title?: string;
-  description?: string;
-  sideBarActiveItemID?: 'home' | 'projects' | 'cv';
-}
+import { SITE_TITLE, SITE_DESCRIPTION, TRANSITION_API } from "../config";
 
 const {
+  image,
   title = SITE_TITLE,
   description = SITE_DESCRIPTION,
+  includeSidebar = true,
   sideBarActiveItemID,
+  ogType,
 } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="lofi">
   <head>
-    <BaseHead title={title} description={description} />
+    <BaseHead title={title} description={description} image={image} ogType={ogType} />
+    {TRANSITION_API && <ViewTransitions />}
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
-    <div class="site-layout">
-      <SideBar sideBarActiveItemID={sideBarActiveItemID} />
-      <div class="site-content">
-        <main id="main" tabindex="-1">
-          <slot />
-        </main>
+    <div class="bg-base-100 drawer lg:drawer-open">
+      <input id="my-drawer" type="checkbox" class="drawer-toggle" />
+      <div class="drawer-content bg-base-100">
+        <Header title={SITE_TITLE} />
+        <div class="md:flex md:justify-center">
+          <main class="w-full min-w-0 max-w-[900px] p-6 pt-10">
+            <slot />
+          </main>
+        </div>
         <Footer />
       </div>
+      {includeSidebar && <SideBar sideBarActiveItemID={sideBarActiveItemID} />}
     </div>
   </body>
 </html>
