@@ -1,21 +1,22 @@
 ---
-import SideBarMenu from './SideBarMenu.astro';
-import { PROFILES, SITE_TITLE } from '../config';
-
+import SideBarFooter from "./SideBarFooter.astro";
+import SideBarMenu from "./SideBarMenu.astro";
 const { sideBarActiveItemID } = Astro.props;
 ---
 
-<aside class="site-sidebar">
-  <div class="sidebar-inner">
-    <a class="sidebar-brand" href="/">
-      <span class="monogram" aria-hidden="true">HS</span>
-      <span>{SITE_TITLE}<span class="brand-affiliation">Yonsei University</span></span>
-    </a>
+<div class="drawer-side z-40">
+  <label for="my-drawer" class="drawer-overlay"></label>
+  <aside class="px-2 pt-2 h-auto min-h-full w-[19rem] max-w-[85vw] bg-base-200 text-base-content flex flex-col">
+    <div class="w-fit mx-auto mt-5 mb-6">
+      <a href="/">
+        <div class="avatar transition ease-in-out hover:scale-[102%] block m-auto">
+          <div class="w-[8.5rem]">
+            <img class="mask mask-circle aspect-square w-full object-cover object-[50%_38%] grayscale" width="136" height="136" src="/profile.jpg" alt="Hyunjune Seo" />
+          </div>
+        </div>
+      </a>
+    </div>
     <SideBarMenu sideBarActiveItemID={sideBarActiveItemID} />
-    <ul class="social-links" aria-label="Social profiles">
-      {PROFILES.map(({ label, href }) => (
-        <li><a href={href} rel="me">{label} <span aria-hidden="true">↗</span></a></li>
-      ))}
-    </ul>
-  </div>
-</aside>
+    <SideBarFooter />
+  </aside>
+</div>
