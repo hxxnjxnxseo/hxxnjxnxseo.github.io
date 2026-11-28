@@ -605,8 +605,10 @@ main [id] { scroll-margin-top: 6rem; }
 main a:not(.advisor-link) { color: inherit; }
 main a.advisor-link { color: var(--color-link); }
 main a.research-link:is(:hover, :focus-visible) { color: var(--color-accent); }
+#about .prose strong > .research-link, #news strong > .research-link { font-weight: 500; -webkit-text-stroke: .18px currentColor; }
+.site-header .site-home, .site-header .site-home:hover, .site-header .site-home:focus-visible { color: inherit; text-decoration: none; }
 </style></head><body>
-<header class="site-header"><div class="masthead-inner"><h1>Hyunjune Seo</h1>
+<header class="site-header"><div class="masthead-inner"><h1><a class="site-home" href="/">Hyunjune Seo</a></h1>
 <nav class="site-nav" aria-label="Main navigation"><a href="#about">About</a><a href="#news">News</a><a href="#publications">Publications</a><a href="#experience">Experiences</a><a href="#awards">Awards</a></nav>
 <button type="button" class="theme-toggle" data-theme-toggle aria-label="Toggle color mode" title="Toggle color mode">
   <span class="when-light">
