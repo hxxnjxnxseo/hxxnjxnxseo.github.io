@@ -1,66 +1,63 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import TimeLine from '../components/cv/TimeLine.astro';
+import BaseLayout from "../layouts/BaseLayout.astro";
+import TimeLineElement from "../components/cv/TimeLine.astro";
 ---
 
-<BaseLayout title="CV · Hyunjune Seo" description="Education, research experience, honors, and teaching of Hyunjune Seo." sideBarActiveItemID="cv">
-  <header class="page-heading">
-    <h1>Curriculum vitae</h1>
-    <p>Hyunjune Seo · Mechanical Engineering, Yonsei University</p>
-  </header>
+<BaseLayout title="CV · Hyunjune Seo" sideBarActiveItemID="cv">
+  <h1 class="text-4xl font-bold mb-8">Curriculum Vitae</h1>
 
-  <section class="content-section" aria-labelledby="research">
-    <h2 id="research">Research experience</h2>
-    <ol class="timeline">
-      <TimeLine title="Robotics and Physical AI Lab" subtitle="Undergraduate Research Intern · Yonsei University College of Computing" period="Sep 2026–Present">
-        <p class="entry-detail">Advisor: Prof. Yonghyeon Lee</p>
-      </TimeLine>
-      <TimeLine title="Biomechanics and Robotic Rehabilitation Lab" subtitle="Undergraduate Research Intern · Yonsei University College of Medicine" period="Mar–Aug 2026">
-        <p class="entry-detail">Advisor: Prof. Dongwook Rha</p>
-      </TimeLine>
-    </ol>
-  </section>
+  <h2 class="text-3xl w-full font-bold mb-5">Education</h2>
+  <div class="time-line-container mb-10">
+    <TimeLineElement title="Yonsei University" subtitle="B.S. in Mechanical Engineering · Mar 2022–Present">
+      Expected graduation February 2028.
+    </TimeLineElement>
+    <TimeLineElement title="Gyeonggi Science High School for the Gifted" subtitle="Mar 2019–Feb 2022">
+      Mathematics, physics, and informatics.
+    </TimeLineElement>
+  </div>
 
-  <section class="content-section" aria-labelledby="education">
-    <h2 id="education">Education</h2>
-    <ol class="timeline">
-      <TimeLine title="Yonsei University" subtitle="B.S. in Mechanical Engineering · Expected Feb 2028" period="Mar 2022–Present" />
-      <TimeLine title="Gyeonggi Science High School for the Gifted" subtitle="Mathematics, Physics, and Informatics" period="Mar 2019–Feb 2022" />
-    </ol>
-  </section>
+  <h2 class="text-3xl w-full font-bold mb-5">Research Experience</h2>
+  <div class="time-line-container mb-10">
+    <TimeLineElement title="Robotics and Physical AI Lab" subtitle="Undergraduate Research Intern · Sep 2026–Present">
+      Yonsei University College of Computing. Advisor: Prof. Yonghyeon Lee.
+    </TimeLineElement>
+    <TimeLineElement title="Biomechanics and Robotic Rehabilitation Lab" subtitle="Undergraduate Research Intern · Mar–Aug 2026">
+      Yonsei University College of Medicine. Advisor: Prof. Dongwook Rha.
+    </TimeLineElement>
+  </div>
 
-  <section class="content-section" aria-labelledby="honors">
-    <h2 id="honors">Awards and honors</h2>
-    <ol class="timeline">
-      <TimeLine title="Excellence Award, Spring 2025" subtitle="Yonsei University College of Engineering · Top 10%" period="Sep 2025" />
-      <TimeLine title="21st Korea Robot Aircraft Competition" subtitle="2nd place" period="Oct 2023" />
-      <TimeLine title="2023 Autonomous Driving Robot Racing Contest, 1st Round" subtitle="2nd place" period="Apr 2023" />
-    </ol>
-  </section>
+  <h2 class="text-3xl w-full font-bold mb-5">Awards and Honors</h2>
+  <div class="time-line-container mb-10">
+    <TimeLineElement title="Excellence Award, Spring 2025" subtitle="Yonsei University College of Engineering · Sep 2025">
+      Awarded to students ranked in the top 10% of the College of Engineering.
+    </TimeLineElement>
+    <TimeLineElement title="21st Korea Robot Aircraft Competition" subtitle="2nd Place · Oct 2023" />
+    <TimeLineElement title="2023 Autonomous Driving Robot Racing Contest, 1st Round" subtitle="2nd Place · Apr 2023" />
+  </div>
 
-  <section class="content-section" aria-labelledby="teaching">
-    <h2 id="teaching">Teaching and mentoring</h2>
-    <ol class="timeline">
-      <TimeLine title="Academic and Career Mentoring" subtitle="Gyeonggi Science High School for the Gifted" period="Oct 2026">
-        <p class="entry-detail">Shared firsthand undergraduate experiences and discussed career paths with students interested in mechanical engineering.</p>
-      </TimeLine>
-      <TimeLine title="Mathematics Instructor" subtitle="Private Note" period="Dec 2025–Present">
-        <p class="entry-detail">Teach advanced mathematics to middle and high school students, develop instructional materials, and provide individualized feedback.</p>
-      </TimeLine>
-    </ol>
-  </section>
+  <h2 class="text-3xl w-full font-bold mb-5">Teaching and Mentoring</h2>
+  <div class="time-line-container mb-10">
+    <TimeLineElement title="Academic and Career Mentoring" subtitle="Gyeonggi Science High School for the Gifted · Oct 2026">
+      Mentored students considering mechanical engineering and shared my undergraduate experiences.
+    </TimeLineElement>
+    <TimeLineElement title="Mathematics Instructor" subtitle="Private Note · Dec 2025–Present">
+      Teach advanced mathematics to middle and high school students and provide individualized feedback.
+    </TimeLineElement>
+  </div>
 
-  <section class="content-section" aria-labelledby="additional">
-    <h2 id="additional">Additional experience</h2>
-    <ol class="timeline">
-      <TimeLine title="Republic of Korea Army" subtitle="Completed mandatory military service at the rank of Sergeant" period="Jul 2023–Jan 2025" />
-    </ol>
-  </section>
+  <h2 class="text-3xl w-full font-bold mb-5">Additional Experience</h2>
+  <div class="time-line-container mb-10">
+    <TimeLineElement title="Republic of Korea Army" subtitle="Jul 2023–Jan 2025">
+      Completed mandatory military service at the rank of Sergeant.
+    </TimeLineElement>
+  </div>
 
-  <section class="content-section" aria-labelledby="skills">
-    <h2 id="skills">Technical skills</h2>
-    <ul class="interest-list">
-      <li>ROS</li><li>Python</li><li>C</li><li>C++</li><li>CAD</li>
-    </ul>
-  </section>
+  <h2 class="text-3xl w-full font-bold mb-5">Skills</h2>
+  <ul class="list-disc columns-2 md:columns-3 mx-6">
+    <li>ROS</li>
+    <li>Python</li>
+    <li>C</li>
+    <li>C++</li>
+    <li>CAD</li>
+  </ul>
 </BaseLayout>
