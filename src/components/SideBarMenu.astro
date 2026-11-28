@@ -1,16 +1,24 @@
 ---
 const { sideBarActiveItemID } = Astro.props;
 const pages = [
-  { id: 'home', href: '/', label: 'Home' },
-  { id: 'projects', href: '/projects/', label: 'Projects' },
-  { id: 'cv', href: '/cv/', label: 'CV' },
+  { id: "home", href: "/", name: "Home" },
+  { id: "projects", href: "/projects/", name: "Projects" },
+  { id: "cv", href: "/cv/", name: "CV" },
 ];
 ---
 
-<nav aria-label="Main navigation">
-  <ul class="sidebar-menu">
-    {pages.map(({ id, href, label }) => (
-      <li><a href={href} aria-current={id === sideBarActiveItemID ? 'page' : undefined}>{label}</a></li>
+<nav aria-label="Main navigation" class="grow shrink">
+  <ul class="menu menu-md">
+    {pages.map(({ id, href, name }) => (
+      <li>
+        <a
+          class:list={["py-3 text-base", id === sideBarActiveItemID && "bg-base-300"]}
+          aria-current={id === sideBarActiveItemID ? "page" : undefined}
+          href={href}
+        >
+          {name}
+        </a>
+      </li>
     ))}
   </ul>
 </nav>

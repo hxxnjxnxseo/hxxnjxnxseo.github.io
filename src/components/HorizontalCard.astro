@@ -1,0 +1,37 @@
+---
+import { Image } from "astro:assets";
+
+interface Props {
+  title: string;
+  desc: string;
+  img?: string;
+  url?: string;
+  badge?: string;
+  target?: string;
+}
+
+const { title, img, desc, url, badge, target = "_self" } = Astro.props;
+const Content = url ? "a" : "article";
+---
+
+<div class:list={["rounded-lg bg-base-100", url && "hover:shadow-xl transition ease-in-out hover:scale-[102%]"]}>
+  <Content href={url} target={url ? target : undefined}>
+    <div class="hero-content max-w-full flex-col md:flex-row">
+      {img && (
+        <Image
+          src={img}
+          width={750}
+          height={422}
+          format="webp"
+          alt={title}
+          class="max-w-full md:max-w-[13rem] rounded-lg"
+        />
+      )}
+      <div class="grow w-full">
+        <h3 class="text-xl font-bold">{title}</h3>
+        {badge && <span class="badge badge-outline mt-1">{badge}</span>}
+        <p class="py-1 text-base">{desc}</p>
+      </div>
+    </div>
+  </Content>
+</div>
