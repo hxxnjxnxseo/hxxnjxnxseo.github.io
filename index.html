@@ -562,7 +562,8 @@ footer {
 .masthead-inner h1 { margin: 0; padding: 0; font-size: 25px; }
 .site-nav { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem 1.25rem; font-family: var(--font-heading); font-size: .9375rem; font-weight: 600; }
 .site-nav a { color: inherit; text-decoration: none; white-space: nowrap; padding-block: .25rem; }
-.site-nav a:hover { text-decoration: none; opacity: .75; }
+.site-nav a:hover,
+main a:not(.advisor-link):is(:hover, :focus-visible) { text-decoration: none; opacity: .75; }
 .section-detail { margin-top: 1.5rem; }
 main h3 { font-size: 1.08rem; margin: .8rem 0; }
 @media (max-width: 650px) {
@@ -603,7 +604,7 @@ main [id] { scroll-margin-top: 6rem; }
 .site-footer { display: flex; flex-direction: column; gap: .2rem; }
 main a:not(.advisor-link) { color: inherit; }
 main a.advisor-link { color: var(--color-link); }
-main a.research-link:is(:hover, :focus-visible) { color: var(--color-accent); }
+main a.advisor-link:is(:hover, :focus-visible) { color: var(--color-accent); }
 #about .prose strong > .research-link, #news strong > .research-link { font-weight: 500; -webkit-text-stroke: .18px currentColor; }
 .site-header .site-home, .site-header .site-home:hover, .site-header .site-home:focus-visible { color: inherit; text-decoration: none; }
 .site-identity { display: flex; align-items: center; flex-wrap: wrap; gap: .25rem .7rem; }
