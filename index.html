@@ -569,7 +569,16 @@ main h3 { font-size: 1.08rem; margin: .8rem 0; }
 @media (max-width: 650px) {
   .masthead-inner { flex-direction: column; align-items: flex-start; padding-block: 14px; }
   .masthead-inner h1 { font-size: 22px; }
-  .site-nav { gap: .25rem .85rem; }
+  .site-nav {
+    flex-wrap: nowrap;
+    column-gap: clamp(.4rem, 2vw, .85rem);
+    font-size: clamp(.8125rem, 3.6vw, .9375rem);
+    min-width: 0;
+    overflow-x: auto;
+    padding: 4px;
+    margin-inline: -4px;
+  }
+  .site-nav a { flex: 0 0 auto; }
 }
 main h2 { font-size: clamp(1.55rem, 2.4vw, 1.95rem); line-height: 1.2; }
 main h3 { font-family: system-ui, sans-serif; font-size: 1rem; font-weight: 650; letter-spacing: .015em; margin: 1.15rem 0 .7rem; }
