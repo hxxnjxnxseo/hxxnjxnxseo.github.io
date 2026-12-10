@@ -569,17 +569,6 @@ main h3 { font-size: 1.08rem; margin: .8rem 0; }
 @media (max-width: 650px) {
   .masthead-inner { flex-direction: column; align-items: flex-start; padding-block: 14px; }
   .masthead-inner h1 { font-size: 22px; }
-  .site-nav {
-    flex-wrap: nowrap;
-    column-gap: clamp(.25rem, calc(4vw - 9px), .85rem);
-    font-size: clamp(.75rem, 3.6vw, .9375rem);
-    min-width: 0;
-    overflow-x: auto;
-    padding: 4px;
-    margin-inline: -4px;
-  }
-  .site-nav a { flex: 0 0 auto; }
-  .masthead-inner { padding-inline: min(var(--gutter), 16px); }
 }
 main h2 { font-size: clamp(1.55rem, 2.4vw, 1.95rem); line-height: 1.2; }
 main h3 { font-family: system-ui, sans-serif; font-size: 1rem; font-weight: 650; letter-spacing: .015em; margin: 1.15rem 0 .7rem; }
@@ -640,9 +629,37 @@ main .entry-bullets li + li { margin-top: .2em; }
 main .simulator-name { font-family: "Latin Modern Mono", monospace; font-size: 1em; font-weight: 400; }
 main { --content-hover-color: color-mix(in srgb, var(--color-text) 75%, var(--color-bg)); }
 main a:not(.advisor-link):is(:hover, :focus-visible) { color: var(--content-hover-color); }
+.menu-toggle { display: none; }
+@media (max-width: 650px) {
+  .masthead-inner { grid-template-columns: auto minmax(0, 1fr) auto; column-gap: .6rem; }
+  .menu-toggle {
+    grid-column: 1;
+    grid-row: 1;
+    display: inline-grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+  }
+  .site-identity { grid-column: 2; grid-row: 1; }
+  .masthead-inner .theme-toggle { grid-column: 3; }
+  .site-nav { display: none; }
+  .menu-toggle[aria-expanded="true"] ~ .site-nav {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    border-top: 1px solid var(--color-divider);
+  }
+  .site-nav a { padding: .5rem 0; }
+}
 </style></head><body>
-<header class="site-header"><div class="masthead-inner"><div class="site-identity"><h1><a class="site-home" href="/">Hyunjune Seo</a></h1><div class="contact-icons" role="group" aria-label="Contact links"><a href="mailto:hyunjuneseo@yonsei.ac.kr" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></g></svg></a><a href="https://www.linkedin.com/in/hyunjune-seo/" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20 2H4a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2ZM8 19H5V9h3ZM6.5 7.7a1.7 1.7 0 1 1 0-3.4 1.7 1.7 0 0 1 0 3.4ZM19 19h-3v-5.4c0-2.4-3-2.4-3 0V19h-3V9h3v1.4c1.4-2.6 6-2.5 6 2.5Z"/></svg></a><a href="https://github.com/hxxnjxnxseo" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.16 1.73 1.16 1 1.73 2.63 1.23 3.27.94.1-.73.39-1.23.71-1.51-2.5-.28-5.12-1.25-5.12-5.56 0-1.23.44-2.24 1.16-3.02-.12-.29-.5-1.43.11-2.98 0 0 .95-.3 3.1 1.16a10.8 10.8 0 0 1 5.64 0c2.15-1.46 3.1-1.16 3.1-1.16.61 1.55.23 2.69.11 2.98a4.35 4.35 0 0 1 1.16 3.02c0 4.32-2.63 5.28-5.14 5.56.4.35.76 1.03.76 2.08v3.1c0 .3.2.65.78.54A11.25 11.25 0 0 0 12 .75Z"/></svg></a></div></div>
-<nav class="site-nav" aria-label="Main navigation"><a href="#about">About</a><a href="#news">News</a><a href="#publications">Publications</a><a href="#experience">Experiences</a><a href="#awards">Awards</a></nav>
+<header class="site-header"><div class="masthead-inner"><button class="menu-toggle" type="button" aria-label="Menu" aria-controls="site-nav" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><div class="site-identity"><h1><a class="site-home" href="/">Hyunjune Seo</a></h1><div class="contact-icons" role="group" aria-label="Contact links"><a href="mailto:hyunjuneseo@yonsei.ac.kr" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></g></svg></a><a href="https://www.linkedin.com/in/hyunjune-seo/" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20 2H4a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2ZM8 19H5V9h3ZM6.5 7.7a1.7 1.7 0 1 1 0-3.4 1.7 1.7 0 0 1 0 3.4ZM19 19h-3v-5.4c0-2.4-3-2.4-3 0V19h-3V9h3v1.4c1.4-2.6 6-2.5 6 2.5Z"/></svg></a><a href="https://github.com/hxxnjxnxseo" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.16 1.73 1.16 1 1.73 2.63 1.23 3.27.94.1-.73.39-1.23.71-1.51-2.5-.28-5.12-1.25-5.12-5.56 0-1.23.44-2.24 1.16-3.02-.12-.29-.5-1.43.11-2.98 0 0 .95-.3 3.1 1.16a10.8 10.8 0 0 1 5.64 0c2.15-1.46 3.1-1.16 3.1-1.16.61 1.55.23 2.69.11 2.98a4.35 4.35 0 0 1 1.16 3.02c0 4.32-2.63 5.28-5.14 5.56.4.35.76 1.03.76 2.08v3.1c0 .3.2.65.78.54A11.25 11.25 0 0 0 12 .75Z"/></svg></a></div></div>
+<nav id="site-nav" class="site-nav" aria-label="Main navigation"><a href="#about">About</a><a href="#news">News</a><a href="#publications">Publications</a><a href="#experience">Experiences</a><a href="#awards">Awards</a></nav>
 <button type="button" class="theme-toggle" data-theme-toggle aria-label="Toggle color mode" title="Toggle color mode">
   <span class="when-light">
     <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
@@ -680,6 +697,25 @@ main a:not(.advisor-link):is(:hover, :focus-visible) { color: var(--content-hove
 <section id="awards"><h2>Awards</h2><hr><div class="entries"><div class="entry"><div><p class="entry-org"><strong>Excellence Award, Spring 2025</strong></p><p class="entry-desc">Awarded to students ranked in the top 10% of the College of Engineering.</p></div><span class="entry-date muted-2">Sep 2025</span></div>
 <div class="entry"><div><p class="entry-org"><strong>2nd Place · 21st Korea Robot Aircraft Competition</strong></p><p class="entry-desc">Designed a UAV payload deployment mechanism.</p></div><span class="entry-date muted-2">Oct 2023</span></div>
 <div class="entry"><div><p class="entry-org"><strong>2nd Place · 2023 Autonomous Driving Robot Racing Contest, First Round</strong></p><p class="entry-desc">Proposed an overtaking strategy for an autonomous racing robot.</p></div><span class="entry-date muted-2">Apr 2023</span></div></div></section><footer class="site-footer"><span>© 2026 Hyunjune Seo. All rights reserved.</span></footer></main></div><script>try { const saved = localStorage.getItem("theme"); if (saved === "dark" || saved === "light") document.documentElement.dataset.theme = saved; } catch {}
+
+  const menuToggle = document.querySelector(".menu-toggle");
+  const siteNav = document.getElementById("site-nav");
+  menuToggle.addEventListener("click", () => {
+    const open = menuToggle.getAttribute("aria-expanded") === "true";
+    menuToggle.setAttribute("aria-expanded", String(!open));
+  });
+  siteNav.addEventListener("click", (event) => {
+    if (event.target.closest("a") && menuToggle.getAttribute("aria-expanded") === "true") {
+      menuToggle.setAttribute("aria-expanded", "false");
+      if (menuToggle.getClientRects().length) menuToggle.focus({ preventScroll: true });
+    }
+  });
+  document.querySelector(".site-header").addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && menuToggle.getClientRects().length && menuToggle.getAttribute("aria-expanded") === "true") {
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.focus();
+    }
+  });
 const root = document.documentElement;
   const button = document.querySelector("[data-theme-toggle]");
   const media = matchMedia("(prefers-color-scheme: dark)");
