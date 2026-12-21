@@ -1034,3 +1034,9 @@ html.has-drawer { overflow: hidden; }
 }
 @media (max-width: 960px) { .topbar-left { gap: 12px; } }
 @media (max-width: 640px) { .topbar-left { gap: 8px; } }
+
+/* mobile: keep each role on one line (text shrinks with the screen width) */
+@media (max-width: 640px) and (min-width: 350px) {
+  .roles { font-size: min(14.5px, 3.3vw); }
+  .roles li { white-space: nowrap; }
+}
