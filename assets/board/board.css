@@ -779,3 +779,6 @@ html:not(.js) .pin-actions { opacity: 1; transform: none; }
   .pin-org { grid-template-columns: 1fr; }
   .org-cover { padding-bottom: 0; }
 }
+
+.icon-pill { width: 44px; padding: 0; }
+@media (max-width: 720px) { .links .icon-pill { width: 38px; padding: 0; } }
