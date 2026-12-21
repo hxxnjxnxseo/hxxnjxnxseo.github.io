@@ -823,3 +823,7 @@ html:not(.js) .pin-actions { opacity: 1; transform: none; }
 .pin-card.pin-news .card-sub { grid-column: 1; grid-row: 1; }
 @media (max-width: 720px) { .pin-card.pin-news .card-sub { grid-row: 2; } }
 @media (max-width: 720px) { .brand-path { display: inline; font-size: 13px; } .brand { padding: 0 12px; height: 38px; } }
+
+/* home button */
+.brand { width: 40px; padding: 0; justify-content: center; }
+@media (max-width: 720px) { .brand { width: 38px; padding: 0; } }
