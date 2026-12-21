@@ -138,7 +138,7 @@ function setupMedia() {
 }
 
 /* ---------- board: filter chips + search ---------- */
-const HASH_KIND = new Map([['about', 'about'], ['publications', 'publications'], ['experience', 'experience'], ['education', 'education'], ['news', 'news'], ['projects', 'projects'], ['awards', 'awards'], ['skills', 'skills']]);
+const HASH_KIND = new Map([['about', 'about'], ['publications', 'publications'], ['experience', 'experience'], ['education', 'education'], ['news', 'news'], ['projects', 'projects'], ['awards', 'awards']]);
 // the hash without "#", tolerating malformed escapes such as "#100%"
 const readHash = () => {
   const raw = location.hash.slice(1);

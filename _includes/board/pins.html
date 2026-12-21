@@ -178,20 +178,6 @@
     {%- endif %}
   </div>
 
-  {%- if d.skills.size > 0 %}
-  <section class="sec" id="skills" data-sec="skills" aria-labelledby="sec-skills">
-    <header class="sec-head"><h2 class="sec-title" id="sec-skills">Skills <span class="sec-n" data-sec-n>{{ d.skills.size }}</span></h2></header>
-    <ul class="grid grid-cards">
-      {%- for k in d.skills %}
-      <li class="pin pin-card pin-skill" data-kind="skills">
-        <h3 class="card-title">{{ k.skill }}</h3>
-        <p class="kicker">{{ k.level }}</p>
-      </li>
-      {%- endfor %}
-    </ul>
-  </section>
-  {%- endif %}
-
   <div class="board-empty" data-empty hidden>
     <p data-empty-msg>No pins match.</p>
     <button class="pill" type="button" data-empty-reset>Clear search</button>
