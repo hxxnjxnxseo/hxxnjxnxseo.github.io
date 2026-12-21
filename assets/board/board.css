@@ -938,3 +938,10 @@ html.has-drawer { overflow: hidden; }
 }
 
 .topbar { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
+
+/* secondary lines share one size and rhythm across all entries */
+.org-role { font-size: 14.5px; }
+.org-meta, .org-people, .org-details, .pin-card .card-sub { font-size: 14px; line-height: 1.55; }
+.org-key { font-size: 13px; }
+.pin-news .card-sub { font-size: 15px; }
+.grid-cards { gap: 10px; }
