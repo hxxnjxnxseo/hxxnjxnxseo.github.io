@@ -827,3 +827,8 @@ html:not(.js) .pin-actions { opacity: 1; transform: none; }
 /* home button */
 .brand { width: 40px; padding: 0; justify-content: center; }
 @media (max-width: 720px) { .brand { width: 38px; padding: 0; } }
+
+/* About in one column, no link underlines */
+.about-card { columns: auto !important; }
+.prose a, .org-people a, .svc-link a { text-decoration: none; }
+.prose a:hover, .org-people a:hover { text-decoration: none; }
