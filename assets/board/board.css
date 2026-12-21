@@ -870,3 +870,7 @@ html:not(.js) .pin-actions { opacity: 1; transform: none; }
 /* more room between the name and the lines below it */
 .roles { margin-top: 20px; }
 @media (max-width: 720px) { .roles { margin-top: 16px; } }
+
+/* one gap between every pair of sections */
+.sec-row { display: flex; flex-direction: column; flex-wrap: nowrap; gap: var(--sec-gap); }
+.sec-row > .sec { margin-bottom: 0; flex: none; }
