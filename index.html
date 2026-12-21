@@ -112,6 +112,7 @@ profile.querySelector('h1').insertAdjacentElement('afterend',role);
 profile.querySelector('position')?.remove();
 profile.querySelector('autocolor')?.closest('a')?.remove();
 profile.querySelector('email')?.remove();
+profile.querySelectorAll(':scope > br').forEach(lineBreak => lineBreak.remove());
 const socials=profile.querySelector('.social-icons');
 const github=socials.querySelector('a[href="https://github.com/hxxnjxnxseo"]');
 const linkedin=socials.querySelector('a[href="https://www.linkedin.com/in/hyunjune-seo/"]');
