@@ -92,6 +92,23 @@ html[data-theme=light] a { color:#18538a; }
   background: #fff;
 }
 html[data-theme=dark] .category-filters { background: #181b20; }
+
+.wrapper > section > section[id] {
+  border: 1px solid #dfe5ec;
+  border-radius: 14px;
+  padding: 24px 28px;
+  margin: 0 0 20px;
+  background: #fff;
+  scroll-margin-top: calc(var(--site-tools-height, 72px) + 110px);
+}
+.wrapper > section > section[id] > h2 { margin-top: 0; }
+html[data-theme=dark] .wrapper > section > section[id] {
+  background: #20252c;
+  border-color: #39434e;
+}
+@media (max-width:600px) {
+  .wrapper > section > section[id] { padding: 18px 16px; }
+}
 </style>
 <div class="site-tools"><div class="site-tools-inner"><input class="site-search" type="search" aria-label="Search website" placeholder="Search the website"><button class="theme-button" type="button" data-theme-choice="light" aria-pressed="false" aria-label="Light mode">☀</button><button class="theme-button" type="button" data-theme-choice="dark" aria-pressed="false" aria-label="Dark mode">☾</button></div></div>
 <div class="category-filters" aria-label="Categories"><button class="filter-button" type="button" data-filter="all" aria-pressed="true">All</button><button class="filter-button" type="button" data-filter="about" aria-pressed="false">About</button><button class="filter-button" type="button" data-filter="news" aria-pressed="false">News</button><button class="filter-button" type="button" data-filter="publications" aria-pressed="false">Publications</button><button class="filter-button" type="button" data-filter="experience" aria-pressed="false">Experiences</button><button class="filter-button" type="button" data-filter="awards" aria-pressed="false">Awards and Honors</button></div>
