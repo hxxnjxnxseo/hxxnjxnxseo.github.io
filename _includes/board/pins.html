@@ -126,6 +126,8 @@
         <li class="pin pin-card pin-project{% if p.media %} has-media{% endif %}" data-kind="projects">
           {%- if p.media %}
           <div class="proj-media"><img src="{{ p.media | relative_url }}" alt="{{ p.media_alt | default: p.title }}" loading="lazy" decoding="async"></div>
+          {%- else %}
+          <div class="proj-media is-empty" aria-hidden="true"><span>No video</span></div>
           {%- endif %}
           <div class="proj-text">
             <h3 class="card-title">{{ p.title }}</h3>

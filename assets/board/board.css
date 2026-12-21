@@ -984,7 +984,7 @@ html.has-drawer { overflow: hidden; }
 .dl-btn:hover { background: var(--bg-hover); }
 
 /* projects as cards: two columns, media on top */
-[data-sec="projects"] .grid-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: start; }
+[data-sec="projects"] .grid-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-items: stretch; }
 [data-sec="projects"] .pin-project, [data-sec="projects"] .pin-project.has-media {
   display: flex; flex-direction: column; align-items: stretch; gap: 14px; padding: 14px 14px 18px;
 }
@@ -995,7 +995,11 @@ html.has-drawer { overflow: hidden; }
 [data-sec="projects"] .pin-project .proj-text .card-title { order: 1; grid-column: auto; }
 [data-sec="projects"] .pin-project .proj-text .kicker { order: 2; grid-column: auto; grid-row: auto; justify-self: auto; text-align: left; font-size: 13px; }
 [data-sec="projects"] .pin-project .proj-text .card-sub { order: 3; grid-column: auto; grid-row: auto; font-size: 14px; line-height: 1.55; }
-[data-sec="projects"] .pin-project:not(.has-media) .proj-text { padding-top: 6px; }
+
+@media (max-width: 960px) {
+  [data-sec="projects"] .grid-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+[data-sec="projects"] .proj-media.is-empty { display: grid; place-items: center; background: var(--bg-3); color: var(--muted); font-size: 12.5px; }
 @media (max-width: 720px) {
   [data-sec="projects"] .grid-cards { grid-template-columns: minmax(0, 1fr); }
 }
