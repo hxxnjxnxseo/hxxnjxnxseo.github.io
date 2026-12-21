@@ -138,7 +138,7 @@ function setupMedia() {
 }
 
 /* ---------- board: filter chips + search ---------- */
-const HASH_KIND = new Map([['about', 'about'], ['publications', 'publications'], ['experience', 'experience'], ['education', 'education'], ['news', 'news'], ['projects', 'projects'], ['awards', 'awards'], ['skills', 'skills']]);
+const HASH_KIND = new Map([['about', 'about'], ['publications', 'publications'], ['experience', 'experience'], ['education', 'education'], ['news', 'news'], ['projects', 'projects'], ['awards', 'awards']]);
 // the hash without "#", tolerating malformed escapes such as "#100%"
 const readHash = () => {
   const raw = location.hash.slice(1);
@@ -232,7 +232,9 @@ function setupBoard() {
     }
     for (const sec of sections) {
       // the About text is not a pin: it shows on the plain "All" board only
-      const show = sec === about ? (state.kind === 'all' || state.kind === 'about') && state.tokens.length === 0 : count(sec.pins) > 0;
+      const show = sec === about ? (state.kind === 'all' || state.kind === 'about') && state.tokens.length === 0
+        : sec.el.hasAttribute('data-placeholder') && sec.pins.length === 0 ? (state.kind === 'all' || state.kind === sec.kind) && state.tokens.length === 0
+        : count(sec.pins) > 0;
       if (show && sec.el.hidden && sec === about && motion) { sec.el.classList.add('is-entering'); entering.push(sec.el); }
       sec.el.hidden = !show;
       if (sec.n) sec.n.textContent = String(count(sec.pins));
@@ -251,7 +253,7 @@ function setupBoard() {
     }
     if (legend) legend.hidden = !pins.some((p) => !p.hidden && p.querySelector('.pin-authors sup'));
     if (empty) {
-      empty.hidden = shown > 0 || (state.kind === 'about' && state.tokens.length === 0);
+      empty.hidden = shown > 0 || ((state.kind === 'about' || state.kind === 'publications') && state.tokens.length === 0);
       const q = state.q.trim();
       // say whether the chip or the query is what leaves the board empty
       const elsewhere = total > 0 && state.kind !== 'all';
