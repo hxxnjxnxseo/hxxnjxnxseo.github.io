@@ -95,7 +95,7 @@
         {%- for e in d.experience %}
         <li class="pin pin-org" data-kind="experience" style="--org: {{ e.color | default: '#2a5f9e' }}">
           <div class="org-cover">
-            <h3 class="org-name">{{ e.org }}</h3>
+            <h3 class="org-name">{% if e.url %}<a href="{{ e.url }}" rel="noopener">{{ e.org }}</a>{% else %}{{ e.org }}{% endif %}</h3>
             <p class="kicker">{{ e.period }}</p>
           </div>
           <div class="org-body">
@@ -121,7 +121,7 @@
         {%- for e in d.education %}
         <li class="pin pin-org" data-kind="education" style="--org: {{ e.color | default: '#1f3b70' }}">
           <div class="org-cover">
-            <h3 class="org-name">{{ e.school }}</h3>
+            <h3 class="org-name">{% if e.url %}<a href="{{ e.url }}" rel="noopener">{{ e.school }}</a>{% else %}{{ e.school }}{% endif %}</h3>
             <p class="kicker">{{ e.period }}</p>
           </div>
           <div class="org-body">

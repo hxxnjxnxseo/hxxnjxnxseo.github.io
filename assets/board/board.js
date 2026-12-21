@@ -136,7 +136,7 @@ function setupMedia() {
 }
 
 /* ---------- board: filter chips + search ---------- */
-const HASH_KIND = new Map([['about', 'all'], ['publications', 'publications'], ['experience', 'experience'], ['education', 'education'], ['news', 'news'], ['projects', 'projects'], ['awards', 'awards']]);
+const HASH_KIND = new Map([['about', 'about'], ['publications', 'publications'], ['experience', 'experience'], ['education', 'education'], ['news', 'news'], ['projects', 'projects'], ['awards', 'awards']]);
 // the hash without "#", tolerating malformed escapes such as "#100%"
 const readHash = () => {
   const raw = location.hash.slice(1);
@@ -230,7 +230,7 @@ function setupBoard() {
     }
     for (const sec of sections) {
       // the About text is not a pin: it shows on the plain "All" board only
-      const show = sec === about ? state.kind === 'all' && state.tokens.length === 0 : count(sec.pins) > 0;
+      const show = sec === about ? (state.kind === 'all' || state.kind === 'about') && state.tokens.length === 0 : count(sec.pins) > 0;
       if (show && sec.el.hidden && sec === about && motion) { sec.el.classList.add('is-entering'); entering.push(sec.el); }
       sec.el.hidden = !show;
       if (sec.n) sec.n.textContent = String(count(sec.pins));
@@ -241,7 +241,7 @@ function setupBoard() {
     }
     for (const c of chips) {
       const k = c.dataset.filter;
-      const n = k === 'all' ? total : (perKind.get(k) || 0);
+      const n = k === 'all' ? total : k === 'about' ? (state.tokens.length === 0 ? 1 : 0) : (perKind.get(k) || 0);
       const el = counts.get(k);
       if (el) el.textContent = String(n);
       c.setAttribute('aria-current', String(k === state.kind));
@@ -249,7 +249,7 @@ function setupBoard() {
     }
     if (legend) legend.hidden = !pins.some((p) => !p.hidden && p.querySelector('.pin-authors sup'));
     if (empty) {
-      empty.hidden = shown > 0;
+      empty.hidden = shown > 0 || (state.kind === 'about' && state.tokens.length === 0);
       const q = state.q.trim();
       // say whether the chip or the query is what leaves the board empty
       const elsewhere = total > 0 && state.kind !== 'all';
