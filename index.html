@@ -107,7 +107,7 @@ document.body.insertBefore(toolbar,document.querySelector('.wrapper'));
 const profile=document.querySelector('.wrapper > header');
 const role=document.createElement('p');
 role.className='profile-role';
-role.innerHTML='B.S. Candidate in Mechanical Engineering @ <a href="https://www.yonsei.ac.kr/">Yonsei University</a><br>Undergraduate Research Intern @ <a href="https://rophi-lab.github.io/">RoPhi Lab</a>';
+role.innerHTML='B.S. Candidate in Mechanical Engineering @ <a href="https://www.yonsei.ac.kr/">Yonsei University</a> · Undergraduate Research Intern @ <a href="https://rophi-lab.github.io/">RoPhi Lab</a>';
 profile.querySelector('h1').insertAdjacentElement('afterend',role);
 profile.querySelector('position')?.remove();
 profile.querySelector('autocolor')?.closest('a')?.remove();
@@ -127,6 +127,10 @@ if (github && linkedin) {
   socials.replaceChildren(email,linkedin,github,cv);
   socials.classList.add('profile-social');
 }
+const tagline=document.createElement('p');
+tagline.className='profile-tagline';
+tagline.textContent='Interested in dexterous manipulation, reactive grasping, and physics-informed learning and control.';
+socials.insertAdjacentElement('afterend',tagline);
 const themeButtons=[...document.querySelectorAll('[data-theme-choice]')];
 function setTheme(mode){document.documentElement.dataset.theme=mode; themeButtons.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.themeChoice===mode))); try{localStorage.setItem('theme',mode)}catch{}}
 let savedTheme; try{savedTheme=localStorage.getItem('theme')}catch{}
