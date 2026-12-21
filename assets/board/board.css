@@ -841,6 +841,6 @@ html:not(.js) .pin-actions { opacity: 1; transform: none; }
 .avatar { overflow: hidden; border-radius: 50%; background: #fefefe; border: 1px solid var(--line); box-sizing: border-box; }
 .avatar img {
   position: absolute; left: 50%; bottom: 0; transform: translateX(-50%);
-  width: 77%; height: 77%; border: 0; border-radius: 0;
+  width: 77%; height: auto; border: 0; border-radius: 0;
 }
-@media (max-width: 720px) { .avatar img { width: 83%; height: 83%; } }
+@media (max-width: 720px) { .avatar img { width: 83%; height: auto; } }
