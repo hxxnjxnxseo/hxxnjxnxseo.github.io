@@ -4,39 +4,10 @@ layout: homepage
 <style>
 .profile-nav{display:flex;flex-wrap:wrap;gap:.5rem 1.2rem;margin-bottom:2rem}.profile-nav a{color:inherit;text-decoration:none}.entry{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1rem;margin:1.1rem 0}.entry p{margin:.2rem 0}.entry-date{white-space:nowrap;color:#666;font-size:.9em}.entry-bullets{padding-left:1.4rem}.subheading-icon,.news-celebration-icon{width:1em;height:1em;vertical-align:-.12em;fill:none;stroke:currentColor;stroke-width:1.7}.news-celebration-icon{margin-right:.35em}h3{margin:1.3rem 0 .6rem}hr{border:0;border-top:1px solid #ddd}.advisor-link{color:#18538a}@media(max-width:600px){.entry{display:block}.entry-date{display:block;margin-top:.25rem}.profile-nav{gap:.4rem .8rem}}
 
-.image.avatar, .image.avatar img { border-radius: 0 !important; }
-.image.avatar img { width: 170px; height: auto; }
-.entry-note { display: block; }
-.site-copyright { position: static; width: auto; margin-top: 3rem; }
-.profile-nav { position: sticky; top: 0; z-index: 5; background: #fff; padding: .8rem 0; }
-.nav-toggle { display: none; }
-@media (prefers-color-scheme: dark) { .profile-nav { background: #1b1b1b; } }
-@media (max-width:600px) { .nav-toggle { display:block; border:0; background:transparent; color:inherit; font:inherit; padding:.5rem 0; cursor:pointer; } .profile-nav { display:none; position:static; } .profile-nav.is-open { display:flex; flex-direction:column; align-items:flex-start; } }
-
-/* Profile and research content layout */
-body { font-family: system-ui,-apple-system,sans-serif; font-size:15px; line-height:1.7; }
-.wrapper { max-width:1120px; width:calc(100% - 64px); display:grid; grid-template-columns:230px minmax(0,1fr); gap:48px; margin:0 auto; }
-.wrapper > header { width:auto; position:sticky; top:36px; float:none; align-self:start; text-align:left; padding-top:36px; }
-.wrapper > section { width:auto; float:none; padding:36px 0 70px; }
-.wrapper > footer { display:none; }
-.image.avatar { text-align:left; display:block; }
-.image.avatar img { margin:0; width:170px; }
-header h1 { text-align:left; margin:18px 0 8px; font-size:26px; }
-header position,header autocolor,header email { font-size:14px; }
-header .social-icons { text-align:left; }
-.profile-nav { border-bottom:1px solid #e1e5e9; margin-bottom:24px; }
-section h2 { margin:30px 0 10px; font-family:Georgia,serif; font-size:25px; }
-section h3 { font-family:system-ui,sans-serif; font-size:17px; }
-section hr { margin-bottom:20px; }
-.entry { padding:14px 0; border-bottom:1px solid rgba(127,127,127,.18); }
-.entry:last-child { border-bottom:0; }
-.entry-org { font-weight:500; }
-#news .entry { padding:8px 0; }
-@media(max-width:850px) { .wrapper { display:block; width:calc(100% - 40px); } .wrapper > header { position:static; padding-top:24px; } .wrapper > section { padding-top:18px; } .image.avatar img { width:130px; } }
-@media(max-width:600px) { .profile-nav.is-open { background:inherit; } }
+.wrapper > section section { float:none; position:static; width:auto; padding:0; }
+.wrapper > section .site-copyright { clear:both; float:none; position:static; width:auto; }
 </style>
-<button class="nav-toggle" aria-controls="profile-nav" aria-expanded="false" aria-label="Menu">☰</button>
-<nav id="profile-nav" class="profile-nav" aria-label="Main navigation"><a href="#about">About</a><a href="#news">News</a><a href="#publications">Publications</a><a href="#experience">Experiences</a><a href="#awards">Awards and Honors</a></nav>
+<nav class="profile-nav" aria-label="Main navigation"><a href="#about">About</a><a href="#news">News</a><a href="#publications">Publications</a><a href="#experience">Experiences</a><a href="#awards">Awards and Honors</a></nav>
 <section id="about"><h2>About</h2><hr><div class="about-intro"><div class="about-copy"><div class="prose"><p>I’m Hyunjune Seo, an undergraduate student majoring in Mechanical Engineering at Yonsei University in South Korea. My research interests are dexterous manipulation and reactive grasping, with a focus on physics-informed learning and control.</p>
 <p>I’m currently an undergraduate research intern at the <strong><a class="research-link" href="https://rophi-lab.github.io/">Robotics and Physical AI Lab (RoPhi Lab)</a></strong> at Yonsei University, advised by <a class="research-link advisor-link" href="https://scholar.google.com/citations?user=jizxpZYAAAAJ&amp;hl=ko&amp;oi=ao">Prof. Yonghyeon Lee</a>. Previously, I was an undergraduate research intern at the <strong><a class="research-link" href="http://biomechanics.yonsei.ac.kr/">Biomechanics and Robotic Rehabilitation Lab (BMRR Lab)</a></strong> at Yonsei University College of Medicine, advised by <a class="research-link advisor-link" href="https://scholar.google.com/citations?user=T4t-BO4AAAAJ&amp;hl=ko&amp;oi=ao">Prof. Dongwook Rha</a>.</p>
 </div>
@@ -54,10 +25,4 @@ section hr { margin-bottom:20px; }
 <section id="awards"><h2>Awards and Honors</h2><hr><div class="entries"><div class="entry"><div><p class="entry-org"><strong>Excellence Award, Spring 2025</strong></p><p class="entry-desc">Awarded to students ranked in the top 10% of the College of Engineering.</p></div><span class="entry-date muted-2">Sep 2025</span></div>
 <div class="entry"><div><p class="entry-org"><strong>2nd Place · 21st Korea Robot Aircraft Competition</strong></p><p class="entry-desc">Designed a UAV payload deployment mechanism.</p></div><span class="entry-date muted-2">Oct 2023</span></div>
 <div class="entry"><div><p class="entry-org"><strong>2nd Place · 2023 Autonomous Driving Robot Racing Contest, First Round</strong></p><p class="entry-desc">Proposed an overtaking strategy for an autonomous racing robot.</p></div><span class="entry-date muted-2">Apr 2023</span></div></div></section>
-<div class="site-copyright">© 2026 Hyunjune Seo. All rights reserved.</div>
-<script>
-const navButton = document.querySelector(".nav-toggle");
-const navMenu = document.querySelector(".profile-nav");
-navButton.addEventListener("click", () => { const open = navButton.getAttribute("aria-expanded") === "true"; navButton.setAttribute("aria-expanded", String(!open)); navMenu.classList.toggle("is-open", !open); });
-navMenu.addEventListener("click", event => { if (event.target.closest("a")) { navButton.setAttribute("aria-expanded", "false"); navMenu.classList.remove("is-open"); } });
-</script>
+<footer>© 2026 Hyunjune Seo. All rights reserved.</footer>
