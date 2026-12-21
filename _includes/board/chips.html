@@ -1,7 +1,6 @@
 {%- assign d = site.data -%}
 {%- assign n_all = d.publications.size | plus: d.experience.size | plus: d.education.size | plus: d.projects.size | plus: d.awards.size | plus: d.news.size | plus: d.skills.size -%}
-<span class="chips-sentinel" aria-hidden="true" data-chips-sentinel></span>
-<nav class="chips-bar" aria-label="Filter pins" data-chips-bar>
+<nav class="drawer-nav" aria-label="Sections">
   <div class="chips" data-chips>
     <a class="chip" href="{{ '/' | relative_url }}" data-filter="all" aria-current="true">All <span class="chip-n" data-count="all">{{ n_all }}</span></a>
     <a class="chip" href="#about" data-filter="about">About</a>
