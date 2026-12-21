@@ -755,3 +755,27 @@ html:not(.js) .pin-actions { opacity: 1; transform: none; }
 .pill, .chip, .btn { box-shadow: none; }
 .board.is-intro .pin, .board.is-intro .about-card { animation: none !important; }
 .pin, .pin * { transition: none !important; }
+
+/* ---------- one item per line ---------- */
+.sec-row { display: block; }
+.sec-row > .sec { margin-bottom: var(--sec-gap); }
+.grid-cards { grid-template-columns: 1fr; gap: 10px; }
+.pin-card, .pin-org { border-radius: 14px; }
+.pin-card {
+  display: grid; grid-template-columns: 170px minmax(0, 1fr); column-gap: 24px; row-gap: 2px;
+  align-items: baseline; padding: 14px 20px;
+}
+.pin-card .kicker { grid-column: 1; grid-row: 1 / span 3; order: 0; }
+.pin-card > :not(.kicker) { grid-column: 2; margin-top: 0; }
+.pin-card .card-title { font-size: 16px; }
+.pin-org { display: grid; grid-template-columns: 1fr 1fr; align-items: start; }
+.org-cover { padding: 14px 20px; }
+.org-body { padding: 14px 20px; }
+.org-cover .kicker { order: 0; }
+@media (max-width: 720px) {
+  .pin-card { grid-template-columns: 1fr; }
+  .pin-card .kicker { grid-row: auto; }
+  .pin-card > :not(.kicker) { grid-column: 1; }
+  .pin-org { grid-template-columns: 1fr; }
+  .org-cover { padding-bottom: 0; }
+}
