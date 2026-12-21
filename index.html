@@ -67,6 +67,11 @@ html[data-theme=light] body,html[data-theme=light] .site-tools,html[data-theme=l
 html[data-theme=light] h1,html[data-theme=light] h2,html[data-theme=light] h3 { color:#163e61 !important; }
 html[data-theme=light] a { color:#18538a; }
 @media(max-width:600px) { .site-tools-inner{padding:8px 12px;gap:6px}.theme-button{padding:8px}.category-filters{gap:6px} }
+
+.profile-role { margin:10px 0; line-height:1.65; font-size:15px; }
+.profile-social { display:flex; justify-content:center; align-items:center; gap:22px; margin:18px 0 0; }
+.profile-social a { display:inline-flex; align-items:center; justify-content:center; color:inherit; text-decoration:none; line-height:1; font-size:20px; }
+.profile-social svg { width:21px; height:21px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
 </style>
 <div class="site-tools"><div class="site-tools-inner"><input class="site-search" type="search" aria-label="Search website" placeholder="Search the website"><button class="theme-button" type="button" data-theme-choice="light" aria-pressed="false" aria-label="Light mode">☀</button><button class="theme-button" type="button" data-theme-choice="dark" aria-pressed="false" aria-label="Dark mode">☾</button></div></div>
 <div class="category-filters" aria-label="Categories"><button class="filter-button" type="button" data-filter="all" aria-pressed="true">All</button><button class="filter-button" type="button" data-filter="about" aria-pressed="false">About</button><button class="filter-button" type="button" data-filter="news" aria-pressed="false">News</button><button class="filter-button" type="button" data-filter="publications" aria-pressed="false">Publications</button><button class="filter-button" type="button" data-filter="experience" aria-pressed="false">Experiences</button><button class="filter-button" type="button" data-filter="awards" aria-pressed="false">Awards and Honors</button></div>
@@ -100,14 +105,28 @@ navMenu.addEventListener("click", event => { if (event.target.closest("a")) { na
 const toolbar=document.querySelector('.site-tools');
 document.body.insertBefore(toolbar,document.querySelector('.wrapper'));
 const profile=document.querySelector('.wrapper > header');
-const tagline=document.createElement('p');
-tagline.className='profile-tagline';
-tagline.textContent='Interested in dexterous manipulation, reactive grasping, and physics-informed learning and control.';
-profile.append(tagline);
-const contacts=document.createElement('div');
-contacts.className='profile-extra';
-contacts.innerHTML='<a href="mailto:hyunjuneseo@yonsei.ac.kr" aria-label="Email">✉ Email</a><a href="/cv/" aria-label="CV">▤ CV</a>';
-profile.append(contacts);
+const role=document.createElement('p');
+role.className='profile-role';
+role.innerHTML='B.S. Candidate in Mechanical Engineering @ <a href="https://www.yonsei.ac.kr/">Yonsei University</a><br>Undergraduate Research Intern @ <a href="https://rophi-lab.github.io/">RoPhi Lab</a>';
+profile.querySelector('h1').insertAdjacentElement('afterend',role);
+profile.querySelector('position')?.remove();
+profile.querySelector('autocolor')?.closest('a')?.remove();
+profile.querySelector('email')?.remove();
+const socials=profile.querySelector('.social-icons');
+const github=socials.querySelector('a[href="https://github.com/hxxnjxnxseo"]');
+const linkedin=socials.querySelector('a[href="https://www.linkedin.com/in/hyunjune-seo/"]');
+if (github && linkedin) {
+  github.setAttribute('aria-label','GitHub'); github.title='GitHub';
+  linkedin.setAttribute('aria-label','LinkedIn'); linkedin.title='LinkedIn';
+  const email=document.createElement('a');
+  email.href='mailto:hyunjuneseo@yonsei.ac.kr'; email.setAttribute('aria-label','Email'); email.title='Email';
+  email.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>';
+  const cv=document.createElement('a');
+  cv.href='/cv/'; cv.setAttribute('aria-label','CV'); cv.title='CV';
+  cv.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h10l4 4v14H5zM15 3v5h4M8 12h8M8 16h8"/></svg>';
+  socials.replaceChildren(email,linkedin,github,cv);
+  socials.classList.add('profile-social');
+}
 const themeButtons=[...document.querySelectorAll('[data-theme-choice]')];
 function setTheme(mode){document.documentElement.dataset.theme=mode; themeButtons.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.themeChoice===mode))); try{localStorage.setItem('theme',mode)}catch{}}
 let savedTheme; try{savedTheme=localStorage.getItem('theme')}catch{}
