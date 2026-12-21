@@ -1,3 +1,5 @@
+// Adapted from https://github.com/KimHanjung/KimHanjung.github.io (MIT License,
+// Copyright (c) 2016 Michael Rose). See LICENSE.
 // Pin board: theme and motion toggles, filter chips and search over the board's sections,
 // the pin detail view ("closeup"), and lazy video playback.
 const root = document.documentElement;
