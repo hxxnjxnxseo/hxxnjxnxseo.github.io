@@ -109,9 +109,31 @@ html[data-theme=dark] .wrapper > section > section[id] {
 @media (max-width:600px) {
   .wrapper > section > section[id] { padding: 18px 16px; }
 }
+
+.image.avatar {
+  position: relative; width: 170px; aspect-ratio: 1; height: auto;
+  margin: 0 auto; overflow: hidden; box-sizing: border-box;
+  border: 2px solid #697e92; border-radius: 50% !important;
+}
+.image.avatar img {
+  position: absolute; inset: -4%; width: 108%; max-width: none; height: 108%;
+  margin: 0; border: 0; border-radius: 0 !important;
+  object-fit: cover; object-position: center 24%;
+}
+html[data-theme=dark] .image.avatar { border-color: #9aafc4; }
+body { font-family: system-ui, -apple-system, sans-serif; font-size: 16px; line-height: 1.65; }
+.wrapper > header h1, .wrapper > section h2 { font-family: Georgia, serif; }
+.wrapper > header h1 { font-size: clamp(28px, 4vw, 36px); line-height: 1.2; }
+.wrapper > section h2 { font-size: clamp(23px, 3vw, 28px); line-height: 1.25; }
+.wrapper > section h3 { font-size: 17px; line-height: 1.4; }
+.profile-role, .profile-tagline, .site-search { font-size: 15px; }
+.filter-button { font-size: 14px; font-weight: 550; }
+.entry-date { font-size: 13px; font-variant-numeric: tabular-nums; }
+html[data-theme=dark] .entry-date { color: #aebdcc; }
+@media (max-width:850px) { .image.avatar { width: 145px; } }
 </style>
 <div class="site-tools"><div class="site-tools-inner"><input class="site-search" type="search" aria-label="Search website" placeholder="Search the website"><button class="theme-button" type="button" data-theme-choice="light" aria-pressed="false" aria-label="Light mode">☀</button><button class="theme-button" type="button" data-theme-choice="dark" aria-pressed="false" aria-label="Dark mode">☾</button></div></div>
-<div class="category-filters" aria-label="Categories"><button class="filter-button" type="button" data-filter="all" aria-pressed="true">All</button><button class="filter-button" type="button" data-filter="about" aria-pressed="false">About</button><button class="filter-button" type="button" data-filter="news" aria-pressed="false">News</button><button class="filter-button" type="button" data-filter="publications" aria-pressed="false">Publications</button><button class="filter-button" type="button" data-filter="experience" aria-pressed="false">Experiences</button><button class="filter-button" type="button" data-filter="awards" aria-pressed="false">Awards and Honors</button></div>
+<div class="category-filters" aria-label="Categories"><button class="filter-button" type="button" data-filter="all" aria-pressed="true">All</button><button class="filter-button" type="button" data-filter="about" aria-pressed="false">About</button><button class="filter-button" type="button" data-filter="news" aria-pressed="false">News</button><button class="filter-button" type="button" data-filter="publications" aria-pressed="false">Publications</button><button class="filter-button" type="button" data-filter="experience" aria-pressed="false">Experience</button><button class="filter-button" type="button" data-filter="awards" aria-pressed="false">Honors</button></div>
 <p class="search-empty" hidden>No results found.</p>
 <section id="about"><h2>About</h2><hr><div class="about-intro"><div class="about-copy"><div class="prose"><p>I’m Hyunjune Seo, an undergraduate student majoring in Mechanical Engineering at Yonsei University in South Korea. My research interests are dexterous manipulation and reactive grasping, with a focus on physics-informed learning and control.</p>
 <p>I’m currently an undergraduate research intern at the <strong><a class="research-link" href="https://rophi-lab.github.io/">Robotics and Physical AI Lab (RoPhi Lab)</a></strong> at Yonsei University, advised by <a class="research-link advisor-link" href="https://scholar.google.com/citations?user=jizxpZYAAAAJ&amp;hl=ko&amp;oi=ao">Prof. Yonghyeon Lee</a>. Previously, I was an undergraduate research intern at the <strong><a class="research-link" href="http://biomechanics.yonsei.ac.kr/">Biomechanics and Robotic Rehabilitation Lab (BMRR Lab)</a></strong> at Yonsei University College of Medicine, advised by <a class="research-link advisor-link" href="https://scholar.google.com/citations?user=T4t-BO4AAAAJ&amp;hl=ko&amp;oi=ao">Prof. Dongwook Rha</a>.</p>
