@@ -48,7 +48,29 @@ header .social-icons { text-align:center; }
 .wrapper > section { padding:10px 0 70px; }
 .profile-nav { justify-content:center; }
 @media(max-width:850px) { .wrapper > header { padding:30px 0 18px; } .image.avatar img { width:145px; } }
+
+.site-tools { position:sticky; top:0; z-index:20; background:#fff; border-bottom:1px solid #e1e5ea; }
+.site-tools-inner { max-width:920px; margin:auto; display:flex; gap:12px; padding:12px 20px; align-items:center; }
+.site-search { flex:1; min-width:0; border:1px solid #cdd6df; border-radius:6px; padding:9px 12px; color:inherit; background:transparent; font:inherit; }
+.theme-button,.filter-button { border:1px solid #cdd6df; border-radius:6px; background:transparent; color:inherit; padding:8px 12px; cursor:pointer; font:inherit; }
+.theme-button[aria-pressed=true],.filter-button[aria-pressed=true] { background:#174b78; color:#fff; border-color:#174b78; }
+.category-filters { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 24px; }
+.profile-tagline { max-width:580px; margin:14px auto; color:inherit; }
+.profile-extra { display:flex; justify-content:center; gap:18px; margin-top:12px; }
+.profile-extra a { color:inherit; text-decoration:none; }
+[hidden] { display:none !important; }
+html[data-theme=dark] body { background:#181b20 !important; color:#e9edf2 !important; }
+html[data-theme=dark] .site-tools,html[data-theme=dark] .profile-nav { background:#181b20 !important; color:#e9edf2; }
+html[data-theme=dark] h1,html[data-theme=dark] h2,html[data-theme=dark] h3 { color:#e9edf2 !important; }
+html[data-theme=dark] a { color:#9ec8ef; }
+html[data-theme=light] body,html[data-theme=light] .site-tools,html[data-theme=light] .profile-nav { background:#fff !important; color:#222 !important; }
+html[data-theme=light] h1,html[data-theme=light] h2,html[data-theme=light] h3 { color:#163e61 !important; }
+html[data-theme=light] a { color:#18538a; }
+@media(max-width:600px) { .site-tools-inner{padding:8px 12px;gap:6px}.theme-button{padding:8px}.category-filters{gap:6px} }
 </style>
+<div class="site-tools"><div class="site-tools-inner"><input class="site-search" type="search" aria-label="Search website" placeholder="Search the website"><button class="theme-button" type="button" data-theme-choice="light" aria-pressed="false" aria-label="Light mode">☀</button><button class="theme-button" type="button" data-theme-choice="dark" aria-pressed="false" aria-label="Dark mode">☾</button></div></div>
+<div class="category-filters" aria-label="Categories"><button class="filter-button" type="button" data-filter="all" aria-pressed="true">All</button><button class="filter-button" type="button" data-filter="about" aria-pressed="false">About</button><button class="filter-button" type="button" data-filter="news" aria-pressed="false">News</button><button class="filter-button" type="button" data-filter="publications" aria-pressed="false">Publications</button><button class="filter-button" type="button" data-filter="experience" aria-pressed="false">Experiences</button><button class="filter-button" type="button" data-filter="awards" aria-pressed="false">Awards and Honors</button></div>
+<p class="search-empty" hidden>No results found.</p>
 <button class="nav-toggle" aria-controls="profile-nav" aria-expanded="false" aria-label="Menu">☰</button>
 <nav id="profile-nav" class="profile-nav" aria-label="Main navigation"><a href="#about">About</a><a href="#news">News</a><a href="#publications">Publications</a><a href="#experience">Experiences</a><a href="#awards">Awards and Honors</a></nav>
 <section id="about"><h2>About</h2><hr><div class="about-intro"><div class="about-copy"><div class="prose"><p>I’m Hyunjune Seo, an undergraduate student majoring in Mechanical Engineering at Yonsei University in South Korea. My research interests are dexterous manipulation and reactive grasping, with a focus on physics-informed learning and control.</p>
@@ -74,4 +96,33 @@ const navButton = document.querySelector(".nav-toggle");
 const navMenu = document.querySelector(".profile-nav");
 navButton.addEventListener("click", () => { const open = navButton.getAttribute("aria-expanded") === "true"; navButton.setAttribute("aria-expanded", String(!open)); navMenu.classList.toggle("is-open", !open); });
 navMenu.addEventListener("click", event => { if (event.target.closest("a")) { navButton.setAttribute("aria-expanded", "false"); navMenu.classList.remove("is-open"); } });
+
+const toolbar=document.querySelector('.site-tools');
+document.body.insertBefore(toolbar,document.querySelector('.wrapper'));
+const profile=document.querySelector('.wrapper > header');
+const tagline=document.createElement('p');
+tagline.className='profile-tagline';
+tagline.textContent='Interested in dexterous manipulation, reactive grasping, and physics-informed learning and control.';
+profile.append(tagline);
+const contacts=document.createElement('div');
+contacts.className='profile-extra';
+contacts.innerHTML='<a href="mailto:hyunjuneseo@yonsei.ac.kr" aria-label="Email">✉ Email</a><a href="/cv/" aria-label="CV">▤ CV</a>';
+profile.append(contacts);
+const themeButtons=[...document.querySelectorAll('[data-theme-choice]')];
+function setTheme(mode){document.documentElement.dataset.theme=mode; themeButtons.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.themeChoice===mode))); try{localStorage.setItem('theme',mode)}catch{}}
+let savedTheme; try{savedTheme=localStorage.getItem('theme')}catch{}
+setTheme(savedTheme==='dark'||savedTheme==='light'?savedTheme:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
+themeButtons.forEach(button=>button.addEventListener('click',()=>setTheme(button.dataset.themeChoice)));
+const categoryButtons=[...document.querySelectorAll('[data-filter]')];
+const contentSections=[...document.querySelectorAll('.wrapper > section > section[id]')];
+const search=document.querySelector('.site-search');
+let activeFilter='all';
+function updateSections(){
+ const query=search.value.trim().toLowerCase(); let visible=0;
+ contentSections.forEach(section=>{const show=(activeFilter==='all'||section.id===activeFilter)&&(!query||section.textContent.toLowerCase().includes(query)); section.hidden=!show;if(show)visible++});
+ document.querySelector('.search-empty').hidden=visible>0;
+ categoryButtons.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.filter===activeFilter)));
+}
+categoryButtons.forEach(button=>button.addEventListener('click',()=>{activeFilter=button.dataset.filter;updateSections()}));
+search.addEventListener('input',updateSections);
 </script>
