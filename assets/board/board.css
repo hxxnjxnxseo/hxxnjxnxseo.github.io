@@ -12,9 +12,8 @@
   --board-max: 1360px;
   --r-pin: 16px;
   --r-card: 22px;
-  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
-  --font-mono: "Inter", system-ui, sans-serif;
+  --font-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   --ease: cubic-bezier(.2, .7, .2, 1);
 
   --bg: #ffffff;
@@ -886,14 +885,6 @@ html:not(.js) .pin-actions { opacity: 1; transform: none; }
 :root { --accent: #174b78; --link-hover: #174b78; --r-ui: 10px; }
 :root[data-theme="dark"] { --accent: #8dbdf0; --link-hover: #8dbdf0; }
 
-/* serif for names and headings, sans for everything else */
-.name, .sec-title, .org-name, .card-title, .drawer-title {
-  font-family: var(--font-serif); font-weight: 600; letter-spacing: -.01em;
-}
-.name { font-weight: 700; letter-spacing: -.02em; }
-.sec-title { font-weight: 600; }
-.sec-n { font-family: var(--font-sans); font-weight: 500; }
-
 /* rounded rectangles instead of pills */
 .pill, .icon-pill, .btn, .tag { border-radius: var(--r-ui); }
 .search input { border-radius: 12px; height: 42px; }
@@ -922,7 +913,7 @@ html:not(.js) .pin-actions { opacity: 1; transform: none; }
 }
 .drawer.is-open { transform: none; box-shadow: 0 0 40px rgba(0, 0, 0, .18); }
 .drawer-head { display: flex; align-items: center; justify-content: space-between; height: 40px; padding: 0 4px 0 10px; margin-bottom: 8px; }
-.drawer-title { font-size: 18px; }
+.drawer-title { font-size: 18px; font-weight: 600; }
 .drawer .icon-btn { width: 40px; height: 40px; border-radius: 12px; background: var(--bg-3); }
 .drawer .icon-btn:hover { background: var(--bg-hover); }
 .drawer-nav .chips { display: flex; flex-direction: column; gap: 4px; overflow: visible; padding: 0; }
