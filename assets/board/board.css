@@ -1022,3 +1022,15 @@ html.has-drawer { overflow: hidden; }
 
 /* \texttt-style typewriter text (e.g. package and repository names) */
 .tt { font-family: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: .92em; letter-spacing: 0; }
+
+/* search bar truly centred: equal-width left and right groups (desktop) */
+.topbar-left { display: flex; align-items: center; gap: 18px; flex: none; }
+@media (min-width: 721px) {
+  .topbar-left { flex: 1 1 0; min-width: 232px; }
+  .topbar-tools { flex: 1 1 0; min-width: 232px; justify-content: flex-end; }
+  .topbar-tools .links { flex-wrap: nowrap; margin-top: 0; }
+  .topbar .search { flex: 0 1 560px; margin: 0; }
+  .topbar-left .brand { flex: none; }
+}
+@media (max-width: 960px) { .topbar-left { gap: 12px; } }
+@media (max-width: 640px) { .topbar-left { gap: 8px; } }
