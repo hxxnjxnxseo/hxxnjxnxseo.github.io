@@ -1,0 +1,20 @@
+# Profile shown in the header above the board.
+name: Hyunjune Seo
+handle: hyunjune_seo
+tagline: Interested in dexterous manipulation, reactive grasping, and physics-informed learning and control.
+avatar: /images/profile_480.jpg
+location: Seoul, South Korea
+email: hyunjuneseo@yonsei.ac.kr
+cv: /files/CV.pdf
+roles:
+  - title: B.S. Candidate in Mechanical Engineering
+    org: Yonsei University
+  - title: Undergraduate Research Intern
+    org: RoPhi Lab
+links:
+  - label: Email
+    url: "mailto:hyunjuneseo@yonsei.ac.kr"
+  - label: LinkedIn
+    url: "https://www.linkedin.com/in/hyunjune-seo/"
+  - label: GitHub
+    url: "https://github.com/hxxnjxnxseo"

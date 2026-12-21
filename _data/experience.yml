@@ -1,0 +1,30 @@
+# Newest first. `color` is the cover color of each card.
+- org: Robotics and Physical AI Lab (RoPhi Lab)
+  color: "#1f4f82"
+  location: Yonsei University College of Computing
+  role: Undergraduate Research Intern
+  people_label: Advisor
+  people:
+    - { name: Yonghyeon Lee, url: "https://scholar.google.com/citations?user=jizxpZYAAAAJ&hl=ko&oi=ao" }
+  period: Sep. 2026 – Present
+
+- org: Biomechanics and Robotic Rehabilitation Lab (BMRR Lab)
+  color: "#2f6f6a"
+  location: Yonsei University College of Medicine
+  role: Undergraduate Research Intern
+  people_label: Advisor
+  people:
+    - { name: Dongwook Rha, url: "https://scholar.google.com/citations?user=T4t-BO4AAAAJ&hl=ko&oi=ao" }
+  period: Mar. – Aug. 2026
+
+- org: Mathematics Instructor
+  color: "#6b4f8f"
+  location: Private Note
+  role: Advanced mathematics for middle and high school students
+  period: Dec. 2025 – Present
+
+- org: 30th Armored Brigade
+  color: "#4b5a3a"
+  location: Republic of Korea Army
+  role: Communications Specialist (Sergeant)
+  period: Jul. 2023 – Jan. 2025

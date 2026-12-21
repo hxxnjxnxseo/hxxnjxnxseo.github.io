@@ -1,0 +1,16 @@
+{%- assign d = site.data -%}
+{%- assign n_all = d.publications.size | plus: d.experience.size | plus: d.education.size | plus: d.projects.size | plus: d.awards.size | plus: d.news.size -%}
+<span class="chips-sentinel" aria-hidden="true" data-chips-sentinel></span>
+<nav class="chips-bar" aria-label="Filter pins" data-chips-bar>
+  <div class="chips" data-chips>
+    <a class="chip" href="#about" data-filter="all" aria-current="true">All <span class="chip-n" data-count="all">{{ n_all }}</span></a>
+    <a class="chip" href="#news" data-filter="news">News <span class="chip-n" data-count="news">{{ d.news.size }}</span></a>
+    {%- if d.publications.size > 0 %}
+    <a class="chip" href="#publications" data-filter="publications">Publications <span class="chip-n" data-count="publications">{{ d.publications.size }}</span></a>
+    {%- endif %}
+    <a class="chip" href="#experience" data-filter="experience">Experience <span class="chip-n" data-count="experience">{{ d.experience.size }}</span></a>
+    <a class="chip" href="#education" data-filter="education">Education <span class="chip-n" data-count="education">{{ d.education.size }}</span></a>
+    <a class="chip" href="#projects" data-filter="projects">Projects <span class="chip-n" data-count="projects">{{ d.projects.size }}</span></a>
+    <a class="chip" href="#awards" data-filter="awards">Awards <span class="chip-n" data-count="awards">{{ d.awards.size }}</span></a>
+  </div>
+</nav>
