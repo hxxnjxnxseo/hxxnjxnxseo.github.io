@@ -117,29 +117,6 @@
     </section>
     {%- endif %}
 
-    {%- if d.education.size > 0 %}
-    {%- assign cols = d.education.size | at_most: 4 %}
-    <section class="sec" id="education" data-sec="education" aria-labelledby="sec-education" style="--n: {{ cols }}">
-      <header class="sec-head"><h2 class="sec-title" id="sec-education">Education <span class="sec-n" data-sec-n>{{ d.education.size }}</span></h2></header>
-      <ul class="grid grid-cards">
-        {%- for e in d.education %}
-        <li class="pin pin-org" data-kind="education" style="--org: {{ e.color | default: '#1f3b70' }}">
-          <div class="org-cover">
-            <h3 class="org-name">{% if e.url %}<a href="{{ e.url }}" rel="noopener">{{ e.school }}</a>{% else %}{{ e.school }}{% endif %}</h3>
-            <p class="kicker">{{ e.period }}</p>
-          </div>
-          <div class="org-body">
-            <p class="org-role">{{ e.degree }}</p>
-            {%- if e.location %}<p class="org-meta">{% for l in e.location %}{% assign parts = l | split: ' · ' %}<span class="org-stint">{{ parts[0] }}{% if parts[1] %} <span class="org-when">{{ parts[1] }}</span>{% endif %}</span>{% endfor %}</p>{% endif %}
-          </div>
-        </li>
-        {%- endfor %}
-      </ul>
-    </section>
-    {%- endif %}
-  </div>
-
-  <div class="sec-row" data-sec-row>
     {%- if d.projects.size > 0 %}
     {%- assign cols = d.projects.size | at_most: 4 %}
     <section class="sec" id="projects" data-sec="projects" aria-labelledby="sec-projects" style="--n: {{ cols }}">
@@ -154,6 +131,29 @@
             <h3 class="card-title">{{ p.title }}</h3>
             <p class="kicker">{{ p.date }}</p>
             <p class="card-sub">{{ p.text }}</p>
+          </div>
+        </li>
+        {%- endfor %}
+      </ul>
+    </section>
+    {%- endif %}
+  </div>
+
+  <div class="sec-row" data-sec-row>
+    {%- if d.education.size > 0 %}
+    {%- assign cols = d.education.size | at_most: 4 %}
+    <section class="sec" id="education" data-sec="education" aria-labelledby="sec-education" style="--n: {{ cols }}">
+      <header class="sec-head"><h2 class="sec-title" id="sec-education">Education <span class="sec-n" data-sec-n>{{ d.education.size }}</span></h2></header>
+      <ul class="grid grid-cards">
+        {%- for e in d.education %}
+        <li class="pin pin-org" data-kind="education" style="--org: {{ e.color | default: '#1f3b70' }}">
+          <div class="org-cover">
+            <h3 class="org-name">{% if e.url %}<a href="{{ e.url }}" rel="noopener">{{ e.school }}</a>{% else %}{{ e.school }}{% endif %}</h3>
+            <p class="kicker">{{ e.period }}</p>
+          </div>
+          <div class="org-body">
+            <p class="org-role">{{ e.degree }}</p>
+            {%- if e.location %}<p class="org-meta">{% for l in e.location %}{% assign parts = l | split: ' · ' %}<span class="org-stint">{{ parts[0] }}{% if parts[1] %} <span class="org-when">{{ parts[1] }}</span>{% endif %}</span>{% endfor %}</p>{% endif %}
           </div>
         </li>
         {%- endfor %}
