@@ -938,3 +938,20 @@ html.has-drawer { overflow: hidden; }
 }
 
 .topbar { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
+
+/* secondary lines share one size and rhythm across all entries */
+.org-role { font-size: 14.5px; }
+.org-meta, .org-people, .org-details, .pin-card .card-sub { font-size: 14px; line-height: 1.55; }
+.org-key { font-size: 13px; }
+.pin-news .card-sub { font-size: 15px; }
+.grid-cards { gap: 10px; }
+
+
+/* link icons live in the top bar on wide screens, and under the name on phones */
+.links-top { display: flex; align-items: center; gap: 6px; margin: 0 8px 0 0; padding: 0; list-style: none; }
+.links-top .icon-pill { width: 40px; height: 40px; border-radius: 12px; }
+.links-profile { display: none; }
+@media (max-width: 720px) {
+  .links-top { display: none; }
+  .links-profile { display: flex; }
+}
