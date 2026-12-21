@@ -832,3 +832,7 @@ html:not(.js) .pin-actions { opacity: 1; transform: none; }
 .about-card { columns: auto !important; }
 .prose a, .org-people a, .svc-link a { text-decoration: none; }
 .prose a:hover, .org-people a:hover { text-decoration: none; }
+
+/* larger portrait circle */
+.avatar { width: 184px; height: 184px; }
+@media (max-width: 720px) { .avatar { width: 150px; height: 150px; } }
