@@ -9,7 +9,6 @@ cv: /files/CV.pdf
 roles:
   - title: B.S. Candidate in Mechanical Engineering
     org: Yonsei University
-    url: "https://www.yonsei.ac.kr/"
   - title: Undergraduate Research Intern
     org: RoPhi Lab
     url: "https://rophi-lab.github.io/"
