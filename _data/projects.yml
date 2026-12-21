@@ -3,4 +3,4 @@
   text: Implemented and evaluated offline reinforcement learning methods for offline-to-online fine-tuning of diffusion policies.
 - title: UAV Flight Control
   date: Apr. – Oct. 2025
-  text: Implemented UAV flight control under custom wind disturbances in the rotors_simulator environment.
+  text: Implemented UAV flight control under custom wind disturbances in the <a href="https://github.com/ethz-asl/rotors_simulator">rotors_simulator</a> environment.
