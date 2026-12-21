@@ -145,10 +145,15 @@
       <header class="sec-head"><h2 class="sec-title" id="sec-projects">Projects <span class="sec-n" data-sec-n>{{ d.projects.size }}</span></h2></header>
       <ul class="grid grid-cards">
         {%- for p in d.projects %}
-        <li class="pin pin-card pin-project" data-kind="projects">
-          <h3 class="card-title">{{ p.title }}</h3>
-          <p class="kicker">{{ p.date }}</p>
-          <p class="card-sub">{{ p.text }}</p>
+        <li class="pin pin-card pin-project{% if p.media %} has-media{% endif %}" data-kind="projects">
+          {%- if p.media %}
+          <div class="proj-media"><img src="{{ p.media | relative_url }}" alt="{{ p.media_alt | default: p.title }}" loading="lazy" decoding="async"></div>
+          {%- endif %}
+          <div class="proj-text">
+            <h3 class="card-title">{{ p.title }}</h3>
+            <p class="kicker">{{ p.date }}</p>
+            <p class="card-sub">{{ p.text }}</p>
+          </div>
         </li>
         {%- endfor %}
       </ul>

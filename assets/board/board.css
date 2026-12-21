@@ -955,3 +955,24 @@ html.has-drawer { overflow: hidden; }
   .links-top { display: none; }
   .links-profile { display: flex; }
 }
+
+
+/* projects: optional GIF/image slot at the far left of a block */
+.proj-text { display: contents; }
+.pin-project.has-media { display: flex; flex-direction: row; align-items: stretch; gap: 20px; padding: 14px 20px 14px 14px; }
+.pin-project.has-media .proj-text {
+  flex: 1; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 24px; row-gap: 3px; align-items: baseline; align-content: center;
+}
+.pin-project.has-media .proj-text > :not(.card-title):not(.kicker) { grid-column: 1 / -1; margin: 0; padding: 0; }
+.proj-media {
+  flex: 0 0 200px; aspect-ratio: 16 / 10; border-radius: 10px; overflow: hidden; background: var(--bg-3);
+}
+.proj-media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 720px) {
+  .pin-project.has-media { flex-direction: column; gap: 12px; padding: 14px; }
+  .proj-media { flex: none; width: 100%; }
+  .pin-project.has-media .proj-text { grid-template-columns: minmax(0, 1fr); }
+  .pin-project.has-media .proj-text .kicker { grid-column: 1; grid-row: 2; justify-self: start; text-align: left; }
+  .pin-project.has-media .proj-text .card-sub { grid-row: 3; }
+}

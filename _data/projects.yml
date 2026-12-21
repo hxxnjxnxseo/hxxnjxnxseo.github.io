@@ -1,3 +1,5 @@
+# Optional per project: media: /images/projects/name.gif   (GIF or image, shown at the left of the block)
+#                       media_alt: short description
 - title: "VAR: Vision, AI, and Robotics"
   date: Jul 2026 – Sep 2026
   text: Implemented and evaluated offline reinforcement learning methods for offline-to-online fine-tuning of diffusion policies.
