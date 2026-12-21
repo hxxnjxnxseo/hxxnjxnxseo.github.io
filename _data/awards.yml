@@ -1,17 +1,15 @@
-- org: Korea Student Aid Foundation
+- title: Korea Student Aid Foundation Scholarship
   date: Mar. 2022 – Feb. 2028
-  title: Korea Student Aid Foundation Scholarship
-  note: Awarded full tuition for four academic years.
-- org: DN Cultural Foundation
+  text: Awarded full tuition for four academic years.
+- title: DN Cultural Foundation Scholarship
   date: Mar. 2027 – Dec. 2027
-  title: DN Cultural Foundation Scholarship
-  note: Awarded a monthly living allowance.
-- org: College of Engineering, Yonsei University
+  text: Awarded a monthly living allowance.
+- title: Excellence Award, 2025 Spring Semester
   date: Sep. 2025
-  title: Excellence Award, Spring 2025
-- org: 21st Korea Robot Aircraft Competition
+  text: Awarded to students ranked in the top 10% of the College of Engineering.
+- title: 2nd Place, 21st Korea Robot Aircraft Competition
   date: Oct. 2023
-  title: 2nd Place
-- org: 2023 Autonomous Driving Robot Racing Contest
+  text: Designed a UAV payload deployment mechanism.
+- title: 2nd Place, 2023 Autonomous Driving Robot Racing Contest, 1st Round
   date: Apr. 2023
-  title: 2nd Place, First Round
+  text: Proposed an overtaking strategy for an autonomous racing robot.

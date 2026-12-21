@@ -861,3 +861,8 @@ html:not(.js) .pin-actions { opacity: 1; transform: none; }
 .theme-toggle { width: 40px; height: 40px; border-radius: 12px; background: var(--bg-3); }
 .theme-toggle:hover { background: var(--bg-hover); }
 @media (max-width: 720px) { .theme-toggle { width: 38px; height: 38px; } }
+
+/* bullet details under an entry (as in the CV) */
+.org-details { grid-column: 1 / -1; grid-row: 5; margin: 4px 0 0; padding-left: 18px; list-style: disc; font-size: 14px; line-height: 1.6; color: var(--fg-2); }
+.org-details li + li { margin-top: 2px; }
+.org-details li::marker { color: var(--muted); }
