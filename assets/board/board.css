@@ -1003,3 +1003,8 @@ html.has-drawer { overflow: hidden; }
 @media (max-width: 720px) {
   [data-sec="projects"] .grid-cards { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* awards: awarding institution on its own line, like the institution line in Experience */
+.pin-card .card-by { grid-column: 1 / -1; grid-row: 2; margin: 0; font-size: 13.5px; color: var(--muted); }
+.pin-award .card-sub { grid-row: 3; }
+@media (max-width: 720px) { .pin-card .card-by { grid-row: 3; } .pin-award .card-sub { grid-row: 4; } }
