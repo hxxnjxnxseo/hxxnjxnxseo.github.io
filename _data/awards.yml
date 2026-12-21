@@ -1,15 +1,21 @@
+# by: the institution that gave the award (one line, shown under the title like in Experience)
 - title: DN Cultural Foundation Scholarship
   date: Mar 2027 – Dec 2027
+  by: DN Cultural Foundation
   text: Awarded a monthly living allowance.
 - title: Excellence Award, 2025 Spring Semester
   date: Sep 2025
+  by: Yonsei University College of Engineering
   text: Awarded to students ranked in the top 10% of the College of Engineering.
 - title: 2nd Place, 21st Korea Robot Aircraft Competition
   date: Oct 2023
-  text: Domestic UAV competition, first held in 2002. The 2023 mission was autonomous last-mile package delivery in an urban setting.
+  by: KASA - Korea AeroSpace Administration
+  text: Placed 2nd among the 5 finalist teams of the regular division.
 - title: 2nd Place, 2023 Autonomous Driving Robot Racing Contest, 1st Round
   date: Apr 2023
-  text: Autonomous racing contest where robot platforms start together and race through lane changes and overtaking. The 1st round was held at the Chungbuk National University C-Track, with 9 teams from 8 universities.
+  by: KROS - Korea Robotics Society
+  text: Placed 2nd among 9 teams from 8 universities.
 - title: Korea Student Aid Foundation Scholarship
   date: Mar 2022 – Feb 2028
+  by: KOSAF - Korea Student Aid Foundation
   text: Awarded full tuition for four academic years.
