@@ -1008,3 +1008,6 @@ html.has-drawer { overflow: hidden; }
 .pin-card .card-by { grid-column: 1 / -1; grid-row: 2; margin: 0; font-size: 13.5px; color: var(--muted); }
 .pin-award .card-sub { grid-row: 3; }
 @media (max-width: 720px) { .pin-card .card-by { grid-row: 3; } .pin-award .card-sub { grid-row: 4; } }
+
+.back-btn { width: 40px; height: 40px; border-radius: 12px; background: var(--bg-3); color: var(--fg); }
+.back-btn:hover { background: var(--bg-hover); }
