@@ -126,7 +126,7 @@
           </div>
           <div class="org-body">
             <p class="org-role">{{ e.degree }}</p>
-            <p class="org-meta">{% for l in e.location %}{% assign parts = l | split: ' · ' %}<span class="org-stint">{{ parts[0] }}{% if parts[1] %} <span class="org-when">{{ parts[1] }}</span>{% endif %}</span>{% endfor %}</p>
+            {%- if e.location %}<p class="org-meta">{% for l in e.location %}{% assign parts = l | split: ' · ' %}<span class="org-stint">{{ parts[0] }}{% if parts[1] %} <span class="org-when">{{ parts[1] }}</span>{% endif %}</span>{% endfor %}</p>{% endif %}
           </div>
         </li>
         {%- endfor %}
