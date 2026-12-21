@@ -836,3 +836,11 @@ html:not(.js) .pin-actions { opacity: 1; transform: none; }
 /* larger portrait circle */
 .avatar { width: 240px; height: 240px; }
 @media (max-width: 720px) { .avatar { width: 180px; height: 180px; } }
+
+/* bigger circle, same-size portrait: the photo keeps its size and sits at the bottom of the circle */
+.avatar { overflow: hidden; border-radius: 50%; background: #fefefe; border: 1px solid var(--line); box-sizing: border-box; }
+.avatar img {
+  position: absolute; left: 50%; bottom: 0; transform: translateX(-50%);
+  width: 77%; height: 77%; border: 0; border-radius: 0;
+}
+@media (max-width: 720px) { .avatar img { width: 83%; height: 83%; } }
