@@ -75,6 +75,23 @@ html[data-theme=light] a { color:#18538a; }
 
 .category-filters { justify-content:center; }
 .profile-tagline { max-width:none; text-align:center; }
+
+.image.avatar img {
+  box-sizing: border-box;
+  aspect-ratio: 1;
+  border: 1px solid #bac6d1;
+  border-radius: 50% !important;
+  object-fit: cover;
+  object-position: center 25%;
+}
+.category-filters {
+  position: sticky;
+  top: var(--site-tools-height, 72px);
+  z-index: 15;
+  padding: 10px 0;
+  background: #fff;
+}
+html[data-theme=dark] .category-filters { background: #181b20; }
 </style>
 <div class="site-tools"><div class="site-tools-inner"><input class="site-search" type="search" aria-label="Search website" placeholder="Search the website"><button class="theme-button" type="button" data-theme-choice="light" aria-pressed="false" aria-label="Light mode">☀</button><button class="theme-button" type="button" data-theme-choice="dark" aria-pressed="false" aria-label="Dark mode">☾</button></div></div>
 <div class="category-filters" aria-label="Categories"><button class="filter-button" type="button" data-filter="all" aria-pressed="true">All</button><button class="filter-button" type="button" data-filter="about" aria-pressed="false">About</button><button class="filter-button" type="button" data-filter="news" aria-pressed="false">News</button><button class="filter-button" type="button" data-filter="publications" aria-pressed="false">Publications</button><button class="filter-button" type="button" data-filter="experience" aria-pressed="false">Experiences</button><button class="filter-button" type="button" data-filter="awards" aria-pressed="false">Awards and Honors</button></div>
@@ -100,6 +117,11 @@ html[data-theme=light] a { color:#18538a; }
 <script>
 const toolbar=document.querySelector('.site-tools');
 document.body.insertBefore(toolbar,document.querySelector('.wrapper'));
+const updateToolbarHeight = () => {
+  document.documentElement.style.setProperty('--site-tools-height', toolbar.offsetHeight + 'px');
+};
+updateToolbarHeight();
+new ResizeObserver(updateToolbarHeight).observe(toolbar);
 const profile=document.querySelector('.wrapper > header');
 const role=document.createElement('p');
 role.className='profile-role';
