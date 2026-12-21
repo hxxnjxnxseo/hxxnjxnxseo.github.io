@@ -3,6 +3,8 @@
 - title: "VAR: Vision, AI, and Robotics"
   date: Jul 2026 – Sep 2026
   text: Implemented and evaluated offline reinforcement learning methods for offline-to-online fine-tuning of diffusion policies.
+  media: /images/projects/var-robomimic.png
+  media_alt: Success rate versus online environment steps on the Robomimic Can and Square tasks for five critic pretraining methods
 - title: UAV Flight Control
   date: Apr 2025 – Oct 2025
   text: Implemented UAV flight control under custom wind disturbances in the <a class="tt" href="https://github.com/ethz-asl/rotors_simulator">rotors_simulator</a> environment.
