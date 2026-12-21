@@ -834,5 +834,5 @@ html:not(.js) .pin-actions { opacity: 1; transform: none; }
 .prose a:hover, .org-people a:hover { text-decoration: none; }
 
 /* larger portrait circle */
-.avatar { width: 184px; height: 184px; }
-@media (max-width: 720px) { .avatar { width: 150px; height: 150px; } }
+.avatar { width: 240px; height: 240px; }
+@media (max-width: 720px) { .avatar { width: 180px; height: 180px; } }
