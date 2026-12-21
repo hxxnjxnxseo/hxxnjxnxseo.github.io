@@ -12,6 +12,28 @@ layout: homepage
 .nav-toggle { display: none; }
 @media (prefers-color-scheme: dark) { .profile-nav { background: #1b1b1b; } }
 @media (max-width:600px) { .nav-toggle { display:block; border:0; background:transparent; color:inherit; font:inherit; padding:.5rem 0; cursor:pointer; } .profile-nav { display:none; position:static; } .profile-nav.is-open { display:flex; flex-direction:column; align-items:flex-start; } }
+
+/* Profile and research content layout */
+body { font-family: system-ui,-apple-system,sans-serif; font-size:15px; line-height:1.7; }
+.wrapper { max-width:1120px; width:calc(100% - 64px); display:grid; grid-template-columns:230px minmax(0,1fr); gap:48px; margin:0 auto; }
+.wrapper > header { width:auto; position:sticky; top:36px; float:none; align-self:start; text-align:left; padding-top:36px; }
+.wrapper > section { width:auto; float:none; padding:36px 0 70px; }
+.wrapper > footer { display:none; }
+.image.avatar { text-align:left; display:block; }
+.image.avatar img { margin:0; width:170px; }
+header h1 { text-align:left; margin:18px 0 8px; font-size:26px; }
+header position,header autocolor,header email { font-size:14px; }
+header .social-icons { text-align:left; }
+.profile-nav { border-bottom:1px solid #e1e5e9; margin-bottom:24px; }
+section h2 { margin:30px 0 10px; font-family:Georgia,serif; font-size:25px; }
+section h3 { font-family:system-ui,sans-serif; font-size:17px; }
+section hr { margin-bottom:20px; }
+.entry { padding:14px 0; border-bottom:1px solid rgba(127,127,127,.18); }
+.entry:last-child { border-bottom:0; }
+.entry-org { font-weight:500; }
+#news .entry { padding:8px 0; }
+@media(max-width:850px) { .wrapper { display:block; width:calc(100% - 40px); } .wrapper > header { position:static; padding-top:24px; } .wrapper > section { padding-top:18px; } .image.avatar img { width:130px; } }
+@media(max-width:600px) { .profile-nav.is-open { background:inherit; } }
 </style>
 <button class="nav-toggle" aria-controls="profile-nav" aria-expanded="false" aria-label="Menu">☰</button>
 <nav id="profile-nav" class="profile-nav" aria-label="Main navigation"><a href="#about">About</a><a href="#news">News</a><a href="#publications">Publications</a><a href="#experience">Experiences</a><a href="#awards">Awards and Honors</a></nav>
