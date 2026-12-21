@@ -2,7 +2,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 {%- if page.url == "/" %}
-<title>{{ profile.name }} · Yonsei University</title>
+<title>{{ profile.name }}</title>
 {%- else %}
 <title>{{ page.title }} · {{ profile.name }}</title>
 {%- endif %}
@@ -12,7 +12,7 @@
 <link rel="canonical" href="{{ page.url | absolute_url }}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{{ profile.name }}">
-<meta property="og:title" content="{{ profile.name }} · Yonsei University">
+<meta property="og:title" content="{{ profile.name }}">
 <meta property="og:description" content="{{ desc | escape }}">
 <meta property="og:url" content="{{ page.url | absolute_url }}">
 {%- if site.author.twitter %}
