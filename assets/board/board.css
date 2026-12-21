@@ -1011,3 +1011,7 @@ html.has-drawer { overflow: hidden; }
 
 .back-btn { width: 40px; height: 40px; border-radius: 12px; background: var(--bg-3); color: var(--fg); }
 .back-btn:hover { background: var(--bg-hover); }
+
+/* CV page: title and content line up with the board (same width, left edge and heading size as "About") */
+.page-plain .plain { max-width: var(--board-max); padding-left: var(--pad-x); padding-right: var(--pad-x); }
+.plain-title { font: 700 clamp(1.3rem, 2vw, 1.55rem)/1.15 var(--font-sans); letter-spacing: -.02em; color: var(--fg); }
