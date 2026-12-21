@@ -267,7 +267,7 @@ function setupBoard() {
   }
 
   // where the page should sit so the chip bar rests right under the top bar
-  const anchorY = () => (sentinel ? Math.max(0, Math.round(sentinel.getBoundingClientRect().bottom + window.scrollY - topbarH())) : 0);
+  const anchorY = () => (sentinel ? Math.max(0, Math.round(sentinel.getBoundingClientRect().bottom + window.scrollY - topbarH())) : Math.max(0, Math.round(board.getBoundingClientRect().top + window.scrollY - topbarH() - 24)));
   function reveal({ force = false, instant = false } = {}) {
     const y = anchorY();
     const boardTop = board.getBoundingClientRect().top;
@@ -738,10 +738,55 @@ function setupRouting(board, closeup) {
   if (closeup && h0.startsWith('pin-') && closeup.has(h0.slice(4))) closeup.open(h0.slice(4), { push: false });
 }
 
+/* ---------- left side menu (hamburger) ---------- */
+function setupDrawer() {
+  const drawer = $('[data-drawer]');
+  const scrim = $('[data-drawer-scrim]');
+  const opener = $('[data-drawer-open]');
+  if (!drawer || !opener) return;
+  let lastFocus = null;
+  const isOpen = () => drawer.classList.contains('is-open');
+  const open = () => {
+    lastFocus = document.activeElement;
+    drawer.removeAttribute('inert');
+    if (scrim) scrim.hidden = false;
+    requestAnimationFrame(() => { drawer.classList.add('is-open'); if (scrim) scrim.classList.add('is-on'); });
+    root.classList.add('has-drawer');
+    opener.setAttribute('aria-expanded', 'true');
+    const first = $('.chip[aria-current="true"]', drawer) || $('.chip', drawer);
+    if (first) first.focus({ preventScroll: true });
+  };
+  const close = ({ restore = true } = {}) => {
+    if (!isOpen()) return;
+    drawer.classList.remove('is-open');
+    if (scrim) scrim.classList.remove('is-on');
+    root.classList.remove('has-drawer');
+    opener.setAttribute('aria-expanded', 'false');
+    const done = () => { if (!isOpen()) { drawer.setAttribute('inert', ''); if (scrim) scrim.hidden = true; } };
+    if (reduceMotion()) done(); else setTimeout(done, 240);
+    if (restore && lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+  };
+  opener.addEventListener('click', () => (isOpen() ? close() : open()));
+  $$('[data-drawer-close]', drawer).forEach((b) => b.addEventListener('click', () => close()));
+  if (scrim) scrim.addEventListener('click', () => close());
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && isOpen()) { e.preventDefault(); close(); return; }
+    if (e.key !== 'Tab' || !isOpen()) return;
+    const f = $$('button, a[href]', drawer);
+    if (!f.length) return;
+    const a = f[0], z = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); }
+    else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
+  });
+  // choosing an item applies the filter (set up in setupBoard) and closes the menu
+  $$('.chip', drawer).forEach((c) => c.addEventListener('click', () => close({ restore: false })));
+}
+
 setupTheme();
 setupMotionToggle();
 setupScrollUi();
 setupMedia();
+setupDrawer();
 const board = setupBoard();
 const closeup = setupCloseup(board);
 setupRouting(board, closeup);

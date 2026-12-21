@@ -5,11 +5,11 @@
 </head>
 <body class="page-board">
   <a class="skip-link" href="#content">Skip to content</a>
-  {% include board/topbar.html search=true %}
+  {% include board/topbar.html search=true menu=true %}
+  {% include board/drawer.html %}
 
   <main id="main">
     {% include board/profile.html %}
-    {% include board/chips.html %}
     {% include board/pins.html about=content %}
   </main>
 
