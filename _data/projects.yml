@@ -6,3 +6,5 @@
 - title: UAV Flight Control
   date: Apr 2025 – Oct 2025
   text: Implemented UAV flight control under custom wind disturbances in the <a href="https://github.com/ethz-asl/rotors_simulator">rotors_simulator</a> environment.
+  media: /images/projects/uav-flight-control.gif
+  media_alt: 3D simulation of a quadrotor flying between waypoints while wind gusts push it off course
