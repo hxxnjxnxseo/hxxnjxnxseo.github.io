@@ -2,7 +2,7 @@ name: Deploy Academic Homepage
 
 on:
   push:
-    branches: [main]
+    branches: [main, minimal-light-migration]
   workflow_dispatch:
 
 permissions:
@@ -17,10 +17,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - name: Prepare site and redirects
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.2"
+          bundler-cache: true
+      - name: Build Jekyll site
+        run: |
+          git clone --depth 1 https://github.com/yaoyao-liu/minimal-light.git /tmp/minimal-light-theme
+          mkdir -p assets
+          cp -R /tmp/minimal-light-theme/assets/. assets/
+          bundle exec jekyll build --destination dist
+      - name: Prepare icons and redirects
         run: |
           mkdir -p dist/cv dist/projects
-          cp index.html dist/index.html
           printf '%s' 'H4sIAAAAAAACE+1WOw7CMAx9RcxVjtAJ5RgsWTk19wJTOqAOjfEnMSiWIjVunGfZzrOBCSekBJIF+QxcXl/Ltif9jXSZdmnVgM6vPwHS3+f38pBSyoO7NLb7Ozj3SzGkfnF0Nb+PdN9i1eKkib+FvbZ+avm2qOWW9lr/uZI3jrh+8kTy5Ykh/XhX+6a8ObUntpRbJHd42lvETxtzq9z16N/S3j0WL19eOeXUWWv+tMKXcoYFvvVZCx5sWccR8Xv3vwj9P8L8E2WOj4rfMs4eM9LA/938R3l//yBPR6YrOHYUAAA=' | base64 --decode | gzip --decompress > dist/robot-icon.ico
           cp dist/robot-icon.ico dist/favicon.ico
           printf '%s' 'iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAs0lEQVR42u1WWw6AMAiT3m2n3uH0a4kx4qCyV5QvTbBFKOu27eshbz5OKe3lOedMYSGC/O69aQEaGVMERmtgzQI0wTFCpDtwJeu+BV3OAXa1PKNBa/IaFlqT1zDRg/wJex4R1v78LCQt15JzzYWXXFO191wonGg5c4sm1vACi/ez9wMZOYI57Jh1sSiPEO/MrOtlxREPgLVbHgxEuRrrJdLLDbUOIupux2oHb+cdIdw/hsYBtqVs0vFtMXgAAAAASUVORK5CYII=' | base64 --decode > dist/robot-icon-32.png
@@ -31,6 +40,7 @@ jobs:
         with:
           path: dist
   deploy:
+    if: github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
     permissions:
