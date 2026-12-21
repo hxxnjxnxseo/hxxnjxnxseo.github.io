@@ -8,3 +8,9 @@
   text: Implemented UAV flight control under custom wind disturbances in the <a href="https://github.com/ethz-asl/rotors_simulator">rotors_simulator</a> environment.
   media: /images/projects/uav-flight-control.gif
   media_alt: 3D simulation of a quadrotor flying between waypoints while wind gusts push it off course
+- title: 21st Korea Robot Aircraft Competition
+  date: Oct 2023
+  text: Designed a UAV payload deployment mechanism.
+- title: 2023 Autonomous Driving Robot Racing Contest
+  date: Apr 2023
+  text: Proposed an overtaking strategy for an autonomous racing robot.
