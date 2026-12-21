@@ -162,7 +162,7 @@
           <svg class="medal" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path d="M9.5 2.5h4.2l3 7.2h-4.2zM22.5 2.5h-4.2l-3 7.2h4.2z" fill="currentColor" opacity=".5"/><circle cx="16" cy="19.5" r="8.6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m16 14.9 1.45 2.95 3.25.47-2.35 2.3.55 3.24L16 22.33l-2.9 1.53.55-3.24-2.35-2.3 3.25-.47z" fill="currentColor"/></svg>
           <h3 class="card-title">{{ a.title }}</h3>
           <p class="kicker">{{ a.date }}</p>
-          <p class="card-sub">{{ a.org }}</p>
+          <p class="card-sub">{{ a.org }}{% if a.note %} · {{ a.note }}{% endif %}</p>
         </li>
         {%- endfor %}
       </ul>
