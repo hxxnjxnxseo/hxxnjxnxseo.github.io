@@ -1,0 +1,41 @@
+{%- assign profile = site.data.profile -%}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+{%- if page.url == "/" %}
+<title>{{ profile.name }} · Yonsei University</title>
+{%- else %}
+<title>{{ page.title }} · {{ profile.name }}</title>
+{%- endif %}
+{%- assign desc = page.description | default: site.description %}
+<meta name="description" content="{{ desc | escape }}">
+<meta name="author" content="{{ profile.name }}">
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{ profile.name }}">
+<meta property="og:title" content="{{ profile.name }} · Yonsei University">
+<meta property="og:description" content="{{ desc | escape }}">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
+{%- if site.author.twitter %}
+<meta name="twitter:creator" content="@{{ site.author.twitter }}">
+{%- endif %}
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="{{ '/images/favicon.svg' | relative_url }}" type="image/svg+xml">
+<script>
+  (function () {
+    // Theme: the visitor's saved choice, else their system setting.
+    var root = document.documentElement, saved = null, dark;
+    try { saved = localStorage.getItem('hs-theme'); } catch (e) {}
+    if (saved === 'dark' || saved === 'light') dark = saved === 'dark';
+    else dark = !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    root.setAttribute('data-theme', dark ? 'dark' : 'light');
+    root.classList.add('js');
+    try { if (localStorage.getItem('hs-motion') === 'off') root.setAttribute('data-motion', 'off'); } catch (e) {}
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', dark ? '#0f1318' : '#ffffff');
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
+<link rel="stylesheet" href="{{ '/assets/board/board.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<script type="module" src="{{ '/assets/board/board.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
