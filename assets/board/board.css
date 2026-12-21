@@ -1019,3 +1019,6 @@ html.has-drawer { overflow: hidden; }
 /* CV page: same rule under the title as under each section heading */
 .plain-head { margin-bottom: 18px; padding-bottom: 11px; border-bottom: 1px solid var(--line); gap: 4px 14px; align-items: baseline; }
 @media (max-width: 720px) { .plain-head { margin-bottom: 14px; padding-bottom: 9px; } }
+
+/* \texttt-style typewriter text (e.g. package and repository names) */
+.tt { font-family: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: .92em; letter-spacing: 0; }
