@@ -7,7 +7,7 @@
     <h1 id="name" class="name">{{ profile.name }}</h1>
     <ul class="roles">
       {%- for r in profile.roles %}
-      <li>{{ r.title }} <span class="at">@</span> <strong>{{ r.org }}</strong></li>
+      <li>{{ r.title }} <span class="at">@</span> <strong>{% if r.url %}<a href="{{ r.url }}" rel="noopener">{{ r.org }}</a>{% else %}{{ r.org }}{% endif %}</strong></li>
       {%- endfor %}
     </ul>
     <p class="tagline">{{ profile.tagline }}</p>

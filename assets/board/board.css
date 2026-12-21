@@ -841,6 +841,18 @@ html:not(.js) .pin-actions { opacity: 1; transform: none; }
 .avatar { overflow: hidden; border-radius: 50%; background: #fefefe; border: 1px solid var(--line); box-sizing: border-box; }
 .avatar img {
   position: absolute; left: 50%; bottom: 0; transform: translateX(-50%);
-  width: 77%; height: 77%; border: 0; border-radius: 0;
+  width: 86%; height: auto; border: 0; border-radius: 0;
 }
-@media (max-width: 720px) { .avatar img { width: 83%; height: 83%; } }
+@media (max-width: 720px) { .avatar img { width: 88%; height: auto; } }
+
+/* links: neutral at rest, accent colour on hover so they read as links */
+.org-name a, .roles a, .card-sub a, .prose a, .org-people a {
+  color: inherit; text-decoration: none; transition: color .12s;
+}
+.org-name a:hover, .roles a:hover, .card-sub a:hover, .prose a:hover, .org-people a:hover,
+.org-name a:focus-visible, .roles a:focus-visible, .card-sub a:focus-visible { color: var(--link-hover); text-decoration: none; }
+.prose a strong, .roles a { color: inherit; }
+.roles strong a:hover { color: var(--link-hover); }
+
+:root { --link-hover: #1f6fd0; }
+:root[data-theme="dark"] { --link-hover: #8dbdf0; }

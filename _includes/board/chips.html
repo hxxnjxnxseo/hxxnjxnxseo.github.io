@@ -3,7 +3,8 @@
 <span class="chips-sentinel" aria-hidden="true" data-chips-sentinel></span>
 <nav class="chips-bar" aria-label="Filter pins" data-chips-bar>
   <div class="chips" data-chips>
-    <a class="chip" href="#about" data-filter="all" aria-current="true">All <span class="chip-n" data-count="all">{{ n_all }}</span></a>
+    <a class="chip" href="{{ '/' | relative_url }}" data-filter="all" aria-current="true">All <span class="chip-n" data-count="all">{{ n_all }}</span></a>
+    <a class="chip" href="#about" data-filter="about">About</a>
     <a class="chip" href="#news" data-filter="news">News <span class="chip-n" data-count="news">{{ d.news.size }}</span></a>
     {%- if d.publications.size > 0 %}
     <a class="chip" href="#publications" data-filter="publications">Publications <span class="chip-n" data-count="publications">{{ d.publications.size }}</span></a>

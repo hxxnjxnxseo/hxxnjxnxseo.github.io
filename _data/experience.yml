@@ -1,5 +1,6 @@
 # Newest first. `color` is the cover color of each card.
 - org: Robotics and Physical AI Lab (RoPhi Lab)
+  url: "https://rophi-lab.github.io/"
   color: "#1f4f82"
   location: Yonsei University College of Computing
   role: Undergraduate Research Intern
@@ -9,6 +10,7 @@
   period: Sep. 2026 – Present
 
 - org: Biomechanics and Robotic Rehabilitation Lab (BMRR Lab)
+  url: "http://biomechanics.yonsei.ac.kr/"
   color: "#2f6f6a"
   location: Yonsei University College of Medicine
   role: Undergraduate Research Intern
