@@ -28,12 +28,14 @@
   </section>
   {%- endif %}
 
-  {%- if d.publications.size > 0 %}
-  <section class="sec" id="publications" data-sec="publications" aria-labelledby="sec-publications">
+  <section class="sec" id="publications" data-sec="publications" aria-labelledby="sec-publications"{% if d.publications.size == 0 %} data-placeholder{% endif %}>
     <header class="sec-head">
       <h2 class="sec-title" id="sec-publications">Publications <span class="sec-n" data-sec-n>{{ d.publications.size }}</span></h2>
       <p class="sec-note" data-legend><sup>*</sup> equal contribution</p>
     </header>
+    {%- if d.publications.size == 0 %}
+    <p class="sec-empty">No publications yet.</p>
+    {%- endif %}
     {%- assign n = 0 %}
     {%- for g in pub_groups %}
     <div class="group" data-group>
@@ -84,7 +86,6 @@
     </div>
     {%- endfor %}
   </section>
-  {%- endif %}
 
   <div class="sec-row" data-sec-row>
     {%- if d.experience.size > 0 %}

@@ -976,3 +976,5 @@ html.has-drawer { overflow: hidden; }
   .pin-project.has-media .proj-text .kicker { grid-column: 1; grid-row: 2; justify-self: start; text-align: left; }
   .pin-project.has-media .proj-text .card-sub { grid-row: 3; }
 }
+
+.sec-empty { margin: 0; padding: 14px 20px; border-radius: 14px; background: var(--bg-2); color: var(--muted); font-size: 14px; }

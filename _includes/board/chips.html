@@ -5,9 +5,7 @@
     <a class="chip" href="{{ '/' | relative_url }}" data-filter="all" aria-current="true">All <span class="chip-n" data-count="all">{{ n_all }}</span></a>
     <a class="chip" href="#about" data-filter="about">About</a>
     <a class="chip" href="#news" data-filter="news">News <span class="chip-n" data-count="news">{{ d.news.size }}</span></a>
-    {%- if d.publications.size > 0 %}
     <a class="chip" href="#publications" data-filter="publications">Publications <span class="chip-n" data-count="publications">{{ d.publications.size }}</span></a>
-    {%- endif %}
     <a class="chip" href="#experience" data-filter="experience">Experience <span class="chip-n" data-count="experience">{{ d.experience.size }}</span></a>
     <a class="chip" href="#education" data-filter="education">Education <span class="chip-n" data-count="education">{{ d.education.size }}</span></a>
     <a class="chip" href="#projects" data-filter="projects">Projects <span class="chip-n" data-count="projects">{{ d.projects.size }}</span></a>
