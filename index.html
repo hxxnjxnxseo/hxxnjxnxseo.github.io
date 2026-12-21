@@ -37,6 +37,17 @@ section hr { margin-bottom:20px; }
 
 .wrapper > section section { float:none; position:static; width:auto; padding:0; }
 .wrapper > section .site-copyright { clear:both; float:none; position:static; width:auto; }
+
+/* Centered profile introduction */
+.wrapper { display:block; max-width:920px; }
+.wrapper > header { position:static; width:auto; padding:48px 0 30px; text-align:center; }
+.image.avatar { text-align:center; }
+.image.avatar img { display:block; margin:0 auto; width:170px; }
+header h1 { text-align:center; margin:18px 0 8px; }
+header .social-icons { text-align:center; }
+.wrapper > section { padding:10px 0 70px; }
+.profile-nav { justify-content:center; }
+@media(max-width:850px) { .wrapper > header { padding:30px 0 18px; } .image.avatar img { width:145px; } }
 </style>
 <button class="nav-toggle" aria-controls="profile-nav" aria-expanded="false" aria-label="Menu">☰</button>
 <nav id="profile-nav" class="profile-nav" aria-label="Main navigation"><a href="#about">About</a><a href="#news">News</a><a href="#publications">Publications</a><a href="#experience">Experiences</a><a href="#awards">Awards and Honors</a></nav>
