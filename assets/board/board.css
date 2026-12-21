@@ -782,3 +782,44 @@ html:not(.js) .pin-actions { opacity: 1; transform: none; }
 
 .icon-pill { width: 44px; padding: 0; }
 @media (max-width: 720px) { .links .icon-pill { width: 38px; padding: 0; } }
+
+/* ---------- CV-style rows: title left, date right, details underneath ---------- */
+.profile-inner { max-width: 1000px; }
+.tagline { max-width: none; font-size: clamp(14px, 1.9vw, 17px); white-space: nowrap; }
+@media (max-width: 720px) { .tagline { white-space: normal; } }
+
+.brand {
+  padding: 0 16px; height: 40px; border-radius: 12px; background: var(--bg-3);
+}
+.brand:hover { background: var(--bg-hover); }
+
+.pin-card, .pin-org {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 24px; row-gap: 3px;
+  align-items: baseline; padding: 14px 20px;
+}
+.org-cover, .org-body { display: contents; }
+.pin-card .card-title, .org-name { grid-column: 1; grid-row: 1; margin: 0; font-size: 16px; line-height: 1.35; letter-spacing: 0; }
+.pin-card .kicker, .org-cover .kicker {
+  grid-column: 2; grid-row: 1; order: 0; justify-self: end; text-align: right; white-space: nowrap;
+  font-size: 13px; color: var(--muted); margin: 0;
+}
+.pin-card > :not(.card-title):not(.kicker), .org-role, .org-meta, .org-people { grid-column: 1 / -1; margin: 0; padding: 0; }
+.pin-news .card-sub { grid-column: 1; grid-row: 1; font-size: 15px; color: var(--fg); }
+.org-role { grid-row: 2; font: 500 14.5px/1.5 var(--font-sans); font-style: italic; color: var(--fg-2); }
+.org-meta { grid-row: 3; font-size: 13.5px; color: var(--muted); }
+.org-stint { display: inline; }
+.org-stint + .org-stint { margin-left: 10px; }
+.org-people { grid-row: 4; margin-top: 2px; font-size: 13.5px; }
+.org-key { display: inline; margin-right: 6px; }
+.pin-card .card-sub { grid-row: 2; margin: 0; }
+@media (max-width: 720px) {
+  .pin-card, .pin-org { grid-template-columns: minmax(0, 1fr); }
+  .pin-card .kicker, .org-cover .kicker { grid-column: 1; grid-row: 2; justify-self: start; text-align: left; }
+  .pin-card .card-sub, .org-role { grid-row: 3; }
+  .org-meta { grid-row: 4; } .org-people { grid-row: 5; }
+  .pin-news .card-sub { grid-row: 2; }
+  .pin-news .kicker { grid-row: 1; }
+}
+.pin-card.pin-news .card-sub { grid-column: 1; grid-row: 1; }
+@media (max-width: 720px) { .pin-card.pin-news .card-sub { grid-row: 2; } }
+@media (max-width: 720px) { .brand-path { display: inline; font-size: 13px; } .brand { padding: 0 12px; height: 38px; } }
