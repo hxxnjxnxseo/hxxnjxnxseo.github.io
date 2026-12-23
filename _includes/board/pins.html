@@ -25,6 +25,9 @@
       </li>
       {%- endfor %}
     </ul>
+    {%- if d.news.size > 4 %}
+    <button type="button" class="news-more" data-news-more aria-expanded="false" hidden>Show all</button>
+    {%- endif %}
   </section>
   {%- endif %}
 

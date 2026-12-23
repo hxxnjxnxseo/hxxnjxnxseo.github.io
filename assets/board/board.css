@@ -1034,3 +1034,8 @@ html.has-drawer { overflow: hidden; }
 }
 @media (max-width: 960px) { .topbar-left { gap: 12px; } }
 @media (max-width: 640px) { .topbar-left { gap: 8px; } }
+
+/* News: latest four, the rest behind "Show all" */
+[data-sec="news"].is-folded .pin-news:nth-child(n+5) { display: none; }
+.news-more { display: block; margin: 12px auto 0; padding: 7px 14px; border: 0; border-radius: 12px; background: var(--bg-3); color: var(--fg); font: 500 13px/1.2 var(--font-sans); cursor: pointer; }
+.news-more:hover { background: var(--bg-hover); }
