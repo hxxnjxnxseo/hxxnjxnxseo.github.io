@@ -172,6 +172,19 @@ function setupBoard() {
   const topbar = $('[data-topbar]');
   const kinds = new Set(chips.map((c) => c.dataset.filter));
   const state = { kind: 'all', q: '', tokens: [] };
+  // News shows only the latest few on the plain "All" board; the News chip and search show every item
+  const newsSec = $('[data-sec="news"]', board);
+  const newsMore = $('[data-news-more]', board);
+  let newsOpen = false;
+  const foldNews = () => {
+    if (!newsMore) return;
+    const plain = state.kind === 'all' && state.tokens.length === 0;
+    newsSec.classList.toggle('is-folded', plain && !newsOpen);
+    newsMore.hidden = !plain;
+    newsMore.textContent = newsOpen ? 'Show less' : 'Show all';
+    newsMore.setAttribute('aria-expanded', String(newsOpen));
+  };
+  if (newsMore) newsMore.addEventListener('click', () => { newsOpen = !newsOpen; foldNews(); });
 
   // a short entrance for the first screenful of pins
   if (!reduceMotion()) {
@@ -207,6 +220,7 @@ function setupBoard() {
   };
 
   function apply({ animate = true } = {}) {
+    foldNews();
     const motion = animate && !reduceMotion() && ready;
     const entering = [];
     const perKind = new Map();
