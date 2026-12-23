@@ -11,7 +11,6 @@ roles:
     org: Yonsei University
   - title: Undergraduate Research Intern
     org: RoPhi Lab
-    url: "https://rophi-lab.github.io/"
 links:
   - label: Email
     url: "mailto:hyunjuneseo@yonsei.ac.kr"
