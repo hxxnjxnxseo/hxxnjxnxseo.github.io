@@ -138,6 +138,9 @@
             <h3 class="card-title">{{ p.title }}</h3>
             <p class="kicker">{{ p.date }}</p>
             <p class="card-sub">{{ p.text }}</p>
+            {%- if p.tags %}
+            <ul class="proj-tags">{% for t in p.tags %}<li class="tag">{{ t }}</li>{% endfor %}</ul>
+            {%- endif %}
           </div>
         </li>
         {%- endfor %}
