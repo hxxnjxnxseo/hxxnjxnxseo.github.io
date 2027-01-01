@@ -983,27 +983,6 @@ html.has-drawer { overflow: hidden; }
 .dl-btn { width: 40px; height: 40px; border-radius: 12px; background: var(--bg-3); color: var(--fg); }
 .dl-btn:hover { background: var(--bg-hover); }
 
-/* projects as cards: two columns, media on top */
-[data-sec="projects"] .grid-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-items: stretch; }
-[data-sec="projects"] .pin-project, [data-sec="projects"] .pin-project.has-media {
-  display: flex; flex-direction: column; align-items: stretch; gap: 14px; padding: 14px 14px 18px;
-}
-[data-sec="projects"] .proj-media { flex: none; width: 100%; aspect-ratio: 16 / 10; border-radius: 10px; }
-[data-sec="projects"] .pin-project .proj-text, [data-sec="projects"] .pin-project.has-media .proj-text {
-  display: flex; flex-direction: column; gap: 6px; padding: 0 6px; align-content: initial; grid-template-columns: none;
-}
-[data-sec="projects"] .pin-project .proj-text .card-title { order: 1; grid-column: auto; }
-[data-sec="projects"] .pin-project .proj-text .kicker { order: 2; grid-column: auto; grid-row: auto; justify-self: auto; text-align: left; font-size: 13px; }
-[data-sec="projects"] .pin-project .proj-text .card-sub { order: 3; grid-column: auto; grid-row: auto; font-size: 14px; line-height: 1.55; }
-
-@media (max-width: 960px) {
-  [data-sec="projects"] .grid-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-[data-sec="projects"] .proj-media.is-empty { display: grid; place-items: center; background: var(--bg-3); color: var(--muted); font-size: 12.5px; }
-@media (max-width: 720px) {
-  [data-sec="projects"] .grid-cards { grid-template-columns: minmax(0, 1fr); }
-}
-
 /* awards: awarding institution on its own line, like the institution line in Experience */
 .pin-card .card-by { grid-column: 1 / -1; grid-row: 2; margin: 0; font-size: 13.5px; color: var(--muted); }
 .pin-award .card-sub { grid-row: 3; }
@@ -1043,3 +1022,11 @@ html.has-drawer { overflow: hidden; }
 /* Awards: same bulleted description as Experience */
 .pin-card.pin-award ul.card-sub { list-style: disc; padding: 0 0 0 18px; }
 .pin-award ul.card-sub li::marker { color: var(--muted); }
+
+/* projects: one per row (media left), with tool/method tags */
+[data-sec="projects"] .grid-cards { grid-template-columns: minmax(0, 1fr); }
+.proj-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; padding: 0; list-style: none; }
+@media (min-width: 721px) { .pin-project .proj-media { flex-basis: 280px; align-self: center; } }
+/* spacing: title/date, then description, then tags */
+[data-sec="projects"] .pin-project.has-media .proj-text > .card-sub { margin-top: 8px; line-height: 1.65; }
+[data-sec="projects"] .pin-project.has-media .proj-text > .proj-tags { margin-top: 13px; }

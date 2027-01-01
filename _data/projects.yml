@@ -3,16 +3,19 @@
 - title: "VAR: Vision, AI, and Robotics"
   date: Jul 2026 – Sep 2026
   text: Implemented and evaluated offline reinforcement learning methods for offline-to-online fine-tuning of diffusion policies.
+  tags: [Diffusion Policy, Offline RL, Robomimic]
   media: /images/projects/var-robomimic.png
   media_alt: Success rate versus online environment steps on the Robomimic Can and Square tasks for five critic pretraining methods
 - title: UAV Flight Control
   date: Apr 2025 – Oct 2025
-  text: Implemented UAV flight control under custom wind disturbances in the <a class="tt" href="https://github.com/ethz-asl/rotors_simulator">rotors_simulator</a> environment.
+  text: Evaluated a geometric tracking controller under custom wind disturbances in <a class="tt" href="https://github.com/ethz-asl/rotors_simulator">rotors_simulator</a>.
+  tags: [ROS, Gazebo, Geometric Control]
   media: /images/projects/uav-flight-control.gif
   media_alt: 3D simulation of a quadrotor flying between waypoints while wind gusts push it off course
 - title: 21st Korea Robot Aircraft Competition
   date: Oct 2023
   text: Designed a UAV payload deployment mechanism.
+  tags: [CAD, Mechanism Design]
   media: /images/projects/korea-robot-aircraft-2023.gif
   media_alt: A drone releasing a pizza box payload in mid-air
 - title: 2023 Autonomous Driving Robot Racing Contest
