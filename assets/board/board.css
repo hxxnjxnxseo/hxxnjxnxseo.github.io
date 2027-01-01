@@ -1027,3 +1027,6 @@ html.has-drawer { overflow: hidden; }
 [data-sec="projects"] .grid-cards { grid-template-columns: minmax(0, 1fr); }
 .proj-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; padding: 0; list-style: none; }
 @media (min-width: 721px) { .pin-project .proj-media { flex-basis: 280px; align-self: center; } }
+/* spacing: title/date, then description, then tags */
+[data-sec="projects"] .pin-project.has-media .proj-text > .card-sub { margin-top: 8px; line-height: 1.65; }
+[data-sec="projects"] .pin-project.has-media .proj-text > .proj-tags { margin-top: 13px; }
