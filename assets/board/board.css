@@ -1052,3 +1052,4 @@ html.has-drawer { overflow: hidden; }
   }
 }
 [data-sec="projects"] .pin-project.has-media .proj-text > * { grid-column: 1; grid-row: auto; justify-self: start; text-align: left; }
+[data-sec="projects"] .pin-project.has-media > .proj-media { margin: 0 0 12px; }
