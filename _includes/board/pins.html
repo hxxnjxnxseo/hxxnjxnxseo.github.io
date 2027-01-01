@@ -182,7 +182,7 @@
           <p class="card-by">{{ a.by }}</p>
           {%- endif %}
           {%- if a.text and a.text != "" %}
-          <p class="card-sub">{{ a.text }}</p>
+          <ul class="card-sub org-details"><li>{{ a.text }}</li></ul>
           {%- endif %}
         </li>
         {%- endfor %}
