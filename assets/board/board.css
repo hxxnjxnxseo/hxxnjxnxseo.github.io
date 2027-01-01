@@ -1040,3 +1040,16 @@ html.has-drawer { overflow: hidden; }
 [data-sec="projects"] .pin-project.has-media .proj-text > .proj-tags { order: 4; margin-top: 6px; }
 @media (max-width: 1100px) { [data-sec="projects"] .grid-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 720px) { [data-sec="projects"] .grid-cards { grid-template-columns: minmax(0, 1fr); } }
+
+/* projects: titles, dates, descriptions and tags line up across the cards of a row */
+@supports (grid-template-rows: subgrid) {
+  [data-sec="projects"] .pin-project, [data-sec="projects"] .pin-project.has-media {
+    display: grid; grid-row: span 5; grid-template-rows: subgrid; grid-template-columns: minmax(0, 1fr); row-gap: 6px;
+  }
+  [data-sec="projects"] .proj-media { margin-bottom: 8px; }
+  [data-sec="projects"] .pin-project .proj-text, [data-sec="projects"] .pin-project.has-media .proj-text {
+    display: grid; grid-row: span 4; grid-template-rows: subgrid; grid-template-columns: minmax(0, 1fr); align-items: start;
+  }
+}
+[data-sec="projects"] .pin-project.has-media .proj-text > * { grid-column: 1; grid-row: auto; justify-self: start; text-align: left; }
+[data-sec="projects"] .pin-project.has-media > .proj-media { margin: 0 0 12px; }
