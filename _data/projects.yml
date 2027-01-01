@@ -3,7 +3,7 @@
 - title: "VAR: Vision, AI, and Robotics"
   date: Jul 2026 – Sep 2026
   text: Implemented and evaluated offline reinforcement learning methods for offline-to-online fine-tuning of diffusion policies.
-  tags: [Diffusion Policy, Offline RL, Robomimic]
+  tags: [Diffusion Policy, Offline RL]
   media: /images/projects/var-robomimic.png
   media_alt: Success rate versus online environment steps on the Robomimic Can and Square tasks for five critic pretraining methods
 - title: UAV Flight Control
